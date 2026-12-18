@@ -1,0 +1,28 @@
+# isput
+# 2026-12-18 11:39:15Z
+
+# IO_6@[IOP=(0)][IoId=(6)] is reserved: SWDDebugEnabled
+dont_use_io iocell 0 6
+# IO_7@[IOP=(0)][IoId=(7)] is reserved: SWDDebugEnabled
+dont_use_io iocell 0 7
+# IO_0@[IOP=(6)][IoId=(0)] is reserved: KhzXtalEnabled
+dont_use_io iocell 6 0
+# IO_1@[IOP=(6)][IoId=(1)] is reserved: KhzXtalEnabled
+dont_use_io iocell 6 1
+set_location "ClockGenBlock" m0s8clockgenblockcell -1 -1 0
+set_io "A_OUT(0)" iocell 2 0
+set_io "A_OUT(1)" iocell 2 1
+set_io "A_OUT(2)" iocell 2 2
+set_io "A_OUT(3)" iocell 2 3
+set_io "LED_ERR(0)" iocell 2 6
+set_io "LED_OK(0)" iocell 3 6
+set_io "CMP_IN(0)" iocell 0 0
+set_io "CMP_IN(1)" iocell 0 1
+set_io "CMP_IN(2)" iocell 0 2
+set_io "CASC_OUT(0)" iocell 1 0
+set_io "CASC_OUT(1)" iocell 1 1
+set_io "CASC_OUT(2)" iocell 1 2
+set_io "B_OUT(0)" iocell 3 0
+set_io "B_OUT(1)" iocell 3 1
+set_io "B_OUT(2)" iocell 3 2
+set_io "B_OUT(3)" iocell 3 3

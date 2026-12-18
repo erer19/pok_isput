@@ -1,0 +1,1289 @@
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 1
+
+
+   1              		.syntax unified
+   2              		.cpu cortex-m0
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.thumb
+  14              		.syntax unified
+  15              		.file	"main.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.section	.text.test_74hc85,"ax",%progbits
+  20              		.align	2
+  21              		.global	test_74hc85
+  22              		.code	16
+  23              		.thumb_func
+  24              		.type	test_74hc85, %function
+  25              	test_74hc85:
+  26              	.LFB35:
+  27              		.file 1 "main.c"
+   1:main.c        **** #include "project.h"
+   2:main.c        **** 
+   3:main.c        **** #define BIT_LT  (1u << 0)
+   4:main.c        **** #define BIT_EQ  (1u << 1)
+   5:main.c        **** #define BIT_GT  (1u << 2)
+   6:main.c        **** 
+   7:main.c        **** int test_74hc85(void) {
+  28              		.loc 1 7 0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+  33              		.cfi_def_cfa_offset 24
+  34              		.cfi_offset 3, -24
+  35              		.cfi_offset 4, -20
+  36              		.cfi_offset 5, -16
+  37              		.cfi_offset 6, -12
+  38              		.cfi_offset 7, -8
+  39              		.cfi_offset 14, -4
+  40 0002 5F46     		mov	r7, fp
+  41 0004 5646     		mov	r6, r10
+  42 0006 4D46     		mov	r5, r9
+  43 0008 4446     		mov	r4, r8
+  44 000a F0B4     		push	{r4, r5, r6, r7}
+  45              		.cfi_def_cfa_offset 40
+  46              		.cfi_offset 8, -40
+  47              		.cfi_offset 9, -36
+  48              		.cfi_offset 10, -32
+  49              		.cfi_offset 11, -28
+  50              	.LVL0:
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 2
+
+
+  51              	.LBB2:
+   8:main.c        ****     for (uint8 casc = 0; casc < 8; casc++) {
+  52              		.loc 1 8 0
+  53 000c 0023     		movs	r3, #0
+  54 000e 9A46     		mov	r10, r3
+  55 0010 4CE0     		b	.L2
+  56              	.LVL1:
+  57              	.L11:
+  58              	.LBB3:
+   9:main.c        ****         uint8 i_lt = (casc & BIT_LT) != 0;
+  59              		.loc 1 9 0
+  60 0012 0123     		movs	r3, #1
+  61 0014 5246     		mov	r2, r10
+  62 0016 1A40     		ands	r2, r3
+  63 0018 9346     		mov	fp, r2
+  64              	.LVL2:
+  65 001a 0222     		movs	r2, #2
+  66 001c 5146     		mov	r1, r10
+  67 001e 1140     		ands	r1, r2
+  68 0020 8846     		mov	r8, r1
+  10:main.c        ****         uint8 i_eq = (casc & BIT_EQ) != 0;
+  69              		.loc 1 10 0
+  70 0022 0F00     		movs	r7, r1
+  71 0024 7A1E     		subs	r2, r7, #1
+  72 0026 9741     		sbcs	r7, r7, r2
+  73 0028 FFB2     		uxtb	r7, r7
+  74              	.LVL3:
+  11:main.c        ****         uint8 i_gt = (casc & BIT_GT) != 0;
+  75              		.loc 1 11 0
+  76 002a 5246     		mov	r2, r10
+  77 002c 9208     		lsrs	r2, r2, #2
+  78 002e 1340     		ands	r3, r2
+  79 0030 9946     		mov	r9, r3
+  80              	.LVL4:
+  12:main.c        **** 
+  13:main.c        ****         CASC_OUT_Write(casc);
+  81              		.loc 1 13 0
+  82 0032 5046     		mov	r0, r10
+  83 0034 FFF7FEFF 		bl	CASC_OUT_Write
+  84              	.LVL5:
+  85              	.LBB4:
+  14:main.c        **** 
+  15:main.c        ****         for (uint8 b = 0; b < 16; b++) {
+  86              		.loc 1 15 0
+  87 0038 0026     		movs	r6, #0
+  88 003a 31E0     		b	.L3
+  89              	.LVL6:
+  90              	.L10:
+  16:main.c        ****             B_OUT_Write(b);
+  91              		.loc 1 16 0
+  92 003c 3000     		movs	r0, r6
+  93 003e FFF7FEFF 		bl	B_OUT_Write
+  94              	.LVL7:
+  95              	.LBB5:
+  17:main.c        **** 
+  18:main.c        ****             for (uint8 a = 0; a < 16; a++) {
+  96              		.loc 1 18 0
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 3
+
+
+  97 0042 0024     		movs	r4, #0
+  98 0044 28E0     		b	.L4
+  99              	.LVL8:
+ 100              	.L9:
+ 101              	.LBB6:
+  19:main.c        ****                 A_OUT_Write(a);
+ 102              		.loc 1 19 0
+ 103 0046 2000     		movs	r0, r4
+ 104 0048 FFF7FEFF 		bl	A_OUT_Write
+ 105              	.LVL9:
+  20:main.c        ****                 CyDelayUs(1);
+ 106              		.loc 1 20 0
+ 107 004c 0120     		movs	r0, #1
+ 108 004e FFF7FEFF 		bl	CyDelayUs
+ 109              	.LVL10:
+  21:main.c        **** 
+  22:main.c        ****                 uint8 expected = 0;
+  23:main.c        ****                 if (a > b) {
+ 110              		.loc 1 23 0
+ 111 0052 A642     		cmp	r6, r4
+ 112 0054 17D3     		bcc	.L12
+  24:main.c        ****                     expected = BIT_GT;
+  25:main.c        ****                 } else if (a < b) {
+ 113              		.loc 1 25 0
+ 114 0056 18D8     		bhi	.L13
+  26:main.c        ****                     expected = BIT_LT;
+  27:main.c        ****                 } else {
+  28:main.c        ****                     if (i_eq)           expected |= BIT_EQ;
+ 115              		.loc 1 28 0
+ 116 0058 4346     		mov	r3, r8
+ 117 005a 002B     		cmp	r3, #0
+ 118 005c 01D1     		bne	.L14
+  22:main.c        ****                 if (a > b) {
+ 119              		.loc 1 22 0
+ 120 005e 0025     		movs	r5, #0
+ 121 0060 00E0     		b	.L6
+ 122              	.L14:
+ 123              		.loc 1 28 0
+ 124 0062 0225     		movs	r5, #2
+ 125              	.L6:
+ 126              	.LVL11:
+  29:main.c        ****                     if (!i_lt && !i_eq) expected |= BIT_GT;
+ 127              		.loc 1 29 0
+ 128 0064 5B46     		mov	r3, fp
+ 129 0066 002B     		cmp	r3, #0
+ 130 0068 04D1     		bne	.L7
+ 131 006a 002F     		cmp	r7, #0
+ 132 006c 02D1     		bne	.L7
+ 133              		.loc 1 29 0 is_stmt 0 discriminator 1
+ 134 006e 0423     		movs	r3, #4
+ 135 0070 1D43     		orrs	r5, r3
+ 136              	.LVL12:
+ 137 0072 EDB2     		uxtb	r5, r5
+ 138              	.LVL13:
+ 139              	.L7:
+  30:main.c        ****                     if (!i_gt && !i_eq) expected |= BIT_LT;
+ 140              		.loc 1 30 0 is_stmt 1
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 4
+
+
+ 141 0074 002F     		cmp	r7, #0
+ 142 0076 09D1     		bne	.L5
+ 143 0078 4B46     		mov	r3, r9
+ 144 007a 002B     		cmp	r3, #0
+ 145 007c 06D1     		bne	.L5
+ 146              		.loc 1 30 0 is_stmt 0 discriminator 1
+ 147 007e 0123     		movs	r3, #1
+ 148 0080 1D43     		orrs	r5, r3
+ 149              	.LVL14:
+ 150 0082 EDB2     		uxtb	r5, r5
+ 151              	.LVL15:
+ 152 0084 02E0     		b	.L5
+ 153              	.LVL16:
+ 154              	.L12:
+  24:main.c        ****                 } else if (a < b) {
+ 155              		.loc 1 24 0 is_stmt 1
+ 156 0086 0425     		movs	r5, #4
+ 157 0088 00E0     		b	.L5
+ 158              	.L13:
+  26:main.c        ****                 } else {
+ 159              		.loc 1 26 0
+ 160 008a 0125     		movs	r5, #1
+ 161              	.LVL17:
+ 162              	.L5:
+  31:main.c        ****                 }
+  32:main.c        **** 
+  33:main.c        ****                 uint8 actual = CMP_IN_Read();
+ 163              		.loc 1 33 0
+ 164 008c FFF7FEFF 		bl	CMP_IN_Read
+ 165              	.LVL18:
+  34:main.c        ****                 if (actual != expected) {
+ 166              		.loc 1 34 0
+ 167 0090 8542     		cmp	r5, r0
+ 168 0092 10D1     		bne	.L15
+ 169              	.LBE6:
+  18:main.c        ****                 A_OUT_Write(a);
+ 170              		.loc 1 18 0 discriminator 2
+ 171 0094 0134     		adds	r4, r4, #1
+ 172              	.LVL19:
+ 173 0096 E4B2     		uxtb	r4, r4
+ 174              	.LVL20:
+ 175              	.L4:
+  18:main.c        ****                 A_OUT_Write(a);
+ 176              		.loc 1 18 0 is_stmt 0 discriminator 1
+ 177 0098 0F2C     		cmp	r4, #15
+ 178 009a D4D9     		bls	.L9
+ 179              	.LBE5:
+  15:main.c        ****             B_OUT_Write(b);
+ 180              		.loc 1 15 0 is_stmt 1 discriminator 2
+ 181 009c 0136     		adds	r6, r6, #1
+ 182              	.LVL21:
+ 183 009e F6B2     		uxtb	r6, r6
+ 184              	.LVL22:
+ 185              	.L3:
+  15:main.c        ****             B_OUT_Write(b);
+ 186              		.loc 1 15 0 is_stmt 0 discriminator 1
+ 187 00a0 0F2E     		cmp	r6, #15
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 5
+
+
+ 188 00a2 CBD9     		bls	.L10
+ 189              	.LBE4:
+ 190              	.LBE3:
+   8:main.c        ****         uint8 i_lt = (casc & BIT_LT) != 0;
+ 191              		.loc 1 8 0 is_stmt 1 discriminator 2
+ 192 00a4 5346     		mov	r3, r10
+ 193 00a6 0133     		adds	r3, r3, #1
+ 194 00a8 DBB2     		uxtb	r3, r3
+ 195 00aa 9A46     		mov	r10, r3
+ 196              	.LVL23:
+ 197              	.L2:
+   8:main.c        ****         uint8 i_lt = (casc & BIT_LT) != 0;
+ 198              		.loc 1 8 0 is_stmt 0 discriminator 1
+ 199 00ac 5346     		mov	r3, r10
+ 200 00ae 072B     		cmp	r3, #7
+ 201 00b0 AFD9     		bls	.L11
+ 202              	.LBE2:
+  35:main.c        ****                     return 0;
+  36:main.c        ****                 }
+  37:main.c        ****             }
+  38:main.c        ****         }
+  39:main.c        ****     }
+  40:main.c        **** 
+  41:main.c        ****     return 1;
+ 203              		.loc 1 41 0 is_stmt 1
+ 204 00b2 0120     		movs	r0, #1
+ 205              	.LBB11:
+ 206 00b4 00E0     		b	.L8
+ 207              	.LVL24:
+ 208              	.L15:
+ 209              	.LBB10:
+ 210              	.LBB9:
+ 211              	.LBB8:
+ 212              	.LBB7:
+  35:main.c        ****                     return 0;
+ 213              		.loc 1 35 0
+ 214 00b6 0020     		movs	r0, #0
+ 215              	.LVL25:
+ 216              	.L8:
+ 217              	.LBE7:
+ 218              	.LBE8:
+ 219              	.LBE9:
+ 220              	.LBE10:
+ 221              	.LBE11:
+  42:main.c        **** }
+ 222              		.loc 1 42 0
+ 223              		@ sp needed
+ 224              	.LVL26:
+ 225 00b8 3CBC     		pop	{r2, r3, r4, r5}
+ 226 00ba 9046     		mov	r8, r2
+ 227 00bc 9946     		mov	r9, r3
+ 228 00be A246     		mov	r10, r4
+ 229 00c0 AB46     		mov	fp, r5
+ 230 00c2 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 231              		.cfi_endproc
+ 232              	.LFE35:
+ 233              		.size	test_74hc85, .-test_74hc85
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 6
+
+
+ 234              		.section	.text.main,"ax",%progbits
+ 235              		.align	2
+ 236              		.global	main
+ 237              		.code	16
+ 238              		.thumb_func
+ 239              		.type	main, %function
+ 240              	main:
+ 241              	.LFB36:
+  43:main.c        **** 
+  44:main.c        **** int main(void) {
+ 242              		.loc 1 44 0
+ 243              		.cfi_startproc
+ 244              		@ Volatile: function does not return.
+ 245              		@ args = 0, pretend = 0, frame = 0
+ 246              		@ frame_needed = 0, uses_anonymous_args = 0
+ 247 0000 10B5     		push	{r4, lr}
+ 248              		.cfi_def_cfa_offset 8
+ 249              		.cfi_offset 4, -8
+ 250              		.cfi_offset 14, -4
+ 251              	.L19:
+  45:main.c        ****     for (;;) {
+  46:main.c        ****         if (test_74hc85()) {
+ 252              		.loc 1 46 0
+ 253 0002 FFF7FEFF 		bl	test_74hc85
+ 254              	.LVL27:
+ 255 0006 0028     		cmp	r0, #0
+ 256 0008 06D0     		beq	.L17
+  47:main.c        ****             LED_OK_Write(0u);
+ 257              		.loc 1 47 0
+ 258 000a 0020     		movs	r0, #0
+ 259 000c FFF7FEFF 		bl	LED_OK_Write
+ 260              	.LVL28:
+  48:main.c        ****             LED_ERR_Write(1u);
+ 261              		.loc 1 48 0
+ 262 0010 0120     		movs	r0, #1
+ 263 0012 FFF7FEFF 		bl	LED_ERR_Write
+ 264              	.LVL29:
+ 265 0016 05E0     		b	.L18
+ 266              	.L17:
+  49:main.c        ****         } else {
+  50:main.c        ****             LED_OK_Write(1u);
+ 267              		.loc 1 50 0
+ 268 0018 0120     		movs	r0, #1
+ 269 001a FFF7FEFF 		bl	LED_OK_Write
+ 270              	.LVL30:
+  51:main.c        ****             LED_ERR_Write(0u);
+ 271              		.loc 1 51 0
+ 272 001e 0020     		movs	r0, #0
+ 273 0020 FFF7FEFF 		bl	LED_ERR_Write
+ 274              	.LVL31:
+ 275              	.L18:
+  52:main.c        ****         }
+  53:main.c        **** 
+  54:main.c        ****         CyDelay(100);
+ 276              		.loc 1 54 0
+ 277 0024 6420     		movs	r0, #100
+ 278 0026 FFF7FEFF 		bl	CyDelay
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 7
+
+
+ 279              	.LVL32:
+  55:main.c        ****     }
+ 280              		.loc 1 55 0
+ 281 002a EAE7     		b	.L19
+ 282              		.cfi_endproc
+ 283              	.LFE36:
+ 284              		.size	main, .-main
+ 285              		.text
+ 286              	.Letext0:
+ 287              		.file 2 "Generated_Source\\PSoC4/A_OUT.h"
+ 288              		.file 3 "Generated_Source\\PSoC4/CyLib.h"
+ 289              		.file 4 "Generated_Source\\PSoC4/CMP_IN.h"
+ 290              		.file 5 "Generated_Source\\PSoC4/B_OUT.h"
+ 291              		.file 6 "Generated_Source\\PSoC4/CASC_OUT.h"
+ 292              		.file 7 "Generated_Source\\PSoC4/LED_OK.h"
+ 293              		.file 8 "Generated_Source\\PSoC4/LED_ERR.h"
+ 294              		.file 9 "Generated_Source\\PSoC4/cytypes.h"
+ 295              		.section	.debug_info,"",%progbits
+ 296              	.Ldebug_info0:
+ 297 0000 72020000 		.4byte	0x272
+ 298 0004 0400     		.2byte	0x4
+ 299 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 300 000a 04       		.byte	0x4
+ 301 000b 01       		.uleb128 0x1
+ 302 000c D3000000 		.4byte	.LASF28
+ 303 0010 0C       		.byte	0xc
+ 304 0011 78010000 		.4byte	.LASF29
+ 305 0015 DB010000 		.4byte	.LASF30
+ 306 0019 78000000 		.4byte	.Ldebug_ranges0+0x78
+ 307 001d 00000000 		.4byte	0
+ 308 0021 00000000 		.4byte	.Ldebug_line0
+ 309 0025 02       		.uleb128 0x2
+ 310 0026 01       		.byte	0x1
+ 311 0027 06       		.byte	0x6
+ 312 0028 C2010000 		.4byte	.LASF0
+ 313 002c 02       		.uleb128 0x2
+ 314 002d 01       		.byte	0x1
+ 315 002e 08       		.byte	0x8
+ 316 002f 2C000000 		.4byte	.LASF1
+ 317 0033 02       		.uleb128 0x2
+ 318 0034 02       		.byte	0x2
+ 319 0035 05       		.byte	0x5
+ 320 0036 92010000 		.4byte	.LASF2
+ 321 003a 02       		.uleb128 0x2
+ 322 003b 02       		.byte	0x2
+ 323 003c 07       		.byte	0x7
+ 324 003d 0C000000 		.4byte	.LASF3
+ 325 0041 02       		.uleb128 0x2
+ 326 0042 04       		.byte	0x4
+ 327 0043 05       		.byte	0x5
+ 328 0044 A1010000 		.4byte	.LASF4
+ 329 0048 02       		.uleb128 0x2
+ 330 0049 04       		.byte	0x4
+ 331 004a 07       		.byte	0x7
+ 332 004b 43000000 		.4byte	.LASF5
+ 333 004f 02       		.uleb128 0x2
+ 334 0050 08       		.byte	0x8
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 8
+
+
+ 335 0051 05       		.byte	0x5
+ 336 0052 6A010000 		.4byte	.LASF6
+ 337 0056 02       		.uleb128 0x2
+ 338 0057 08       		.byte	0x8
+ 339 0058 07       		.byte	0x7
+ 340 0059 A1000000 		.4byte	.LASF7
+ 341 005d 03       		.uleb128 0x3
+ 342 005e 04       		.byte	0x4
+ 343 005f 05       		.byte	0x5
+ 344 0060 696E7400 		.ascii	"int\000"
+ 345 0064 02       		.uleb128 0x2
+ 346 0065 04       		.byte	0x4
+ 347 0066 07       		.byte	0x7
+ 348 0067 8F000000 		.4byte	.LASF8
+ 349 006b 04       		.uleb128 0x4
+ 350 006c 55000000 		.4byte	.LASF31
+ 351 0070 09       		.byte	0x9
+ 352 0071 FB01     		.2byte	0x1fb
+ 353 0073 2C000000 		.4byte	0x2c
+ 354 0077 02       		.uleb128 0x2
+ 355 0078 04       		.byte	0x4
+ 356 0079 04       		.byte	0x4
+ 357 007a 26000000 		.4byte	.LASF9
+ 358 007e 02       		.uleb128 0x2
+ 359 007f 08       		.byte	0x8
+ 360 0080 04       		.byte	0x4
+ 361 0081 5B000000 		.4byte	.LASF10
+ 362 0085 02       		.uleb128 0x2
+ 363 0086 01       		.byte	0x1
+ 364 0087 08       		.byte	0x8
+ 365 0088 7F010000 		.4byte	.LASF11
+ 366 008c 02       		.uleb128 0x2
+ 367 008d 04       		.byte	0x4
+ 368 008e 07       		.byte	0x7
+ 369 008f 61010000 		.4byte	.LASF12
+ 370 0093 02       		.uleb128 0x2
+ 371 0094 08       		.byte	0x8
+ 372 0095 04       		.byte	0x4
+ 373 0096 B6010000 		.4byte	.LASF13
+ 374 009a 05       		.uleb128 0x5
+ 375 009b 00000000 		.4byte	.LASF32
+ 376 009f 01       		.byte	0x1
+ 377 00a0 07       		.byte	0x7
+ 378 00a1 5D000000 		.4byte	0x5d
+ 379 00a5 00000000 		.4byte	.LFB35
+ 380 00a9 C4000000 		.4byte	.LFE35-.LFB35
+ 381 00ad 01       		.uleb128 0x1
+ 382 00ae 9C       		.byte	0x9c
+ 383 00af 9E010000 		.4byte	0x19e
+ 384 00b3 06       		.uleb128 0x6
+ 385 00b4 00000000 		.4byte	.Ldebug_ranges0+0
+ 386 00b8 07       		.uleb128 0x7
+ 387 00b9 8A000000 		.4byte	.LASF14
+ 388 00bd 01       		.byte	0x1
+ 389 00be 08       		.byte	0x8
+ 390 00bf 6B000000 		.4byte	0x6b
+ 391 00c3 00000000 		.4byte	.LLST0
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 9
+
+
+ 392 00c7 06       		.uleb128 0x6
+ 393 00c8 18000000 		.4byte	.Ldebug_ranges0+0x18
+ 394 00cc 07       		.uleb128 0x7
+ 395 00cd 9C000000 		.4byte	.LASF15
+ 396 00d1 01       		.byte	0x1
+ 397 00d2 09       		.byte	0x9
+ 398 00d3 6B000000 		.4byte	0x6b
+ 399 00d7 1F000000 		.4byte	.LLST1
+ 400 00db 07       		.uleb128 0x7
+ 401 00dc 9C010000 		.4byte	.LASF16
+ 402 00e0 01       		.byte	0x1
+ 403 00e1 0A       		.byte	0xa
+ 404 00e2 6B000000 		.4byte	0x6b
+ 405 00e6 3D000000 		.4byte	.LLST2
+ 406 00ea 07       		.uleb128 0x7
+ 407 00eb CE010000 		.4byte	.LASF17
+ 408 00ef 01       		.byte	0x1
+ 409 00f0 0B       		.byte	0xb
+ 410 00f1 6B000000 		.4byte	0x6b
+ 411 00f5 5B000000 		.4byte	.LLST3
+ 412 00f9 08       		.uleb128 0x8
+ 413 00fa 30000000 		.4byte	.Ldebug_ranges0+0x30
+ 414 00fe 8B010000 		.4byte	0x18b
+ 415 0102 09       		.uleb128 0x9
+ 416 0103 6200     		.ascii	"b\000"
+ 417 0105 01       		.byte	0x1
+ 418 0106 0F       		.byte	0xf
+ 419 0107 6B000000 		.4byte	0x6b
+ 420 010b 79000000 		.4byte	.LLST4
+ 421 010f 08       		.uleb128 0x8
+ 422 0110 48000000 		.4byte	.Ldebug_ranges0+0x48
+ 423 0114 7A010000 		.4byte	0x17a
+ 424 0118 09       		.uleb128 0x9
+ 425 0119 6100     		.ascii	"a\000"
+ 426 011b 01       		.byte	0x1
+ 427 011c 12       		.byte	0x12
+ 428 011d 6B000000 		.4byte	0x6b
+ 429 0121 AE000000 		.4byte	.LLST5
+ 430 0125 06       		.uleb128 0x6
+ 431 0126 60000000 		.4byte	.Ldebug_ranges0+0x60
+ 432 012a 07       		.uleb128 0x7
+ 433 012b 3A000000 		.4byte	.LASF18
+ 434 012f 01       		.byte	0x1
+ 435 0130 16       		.byte	0x16
+ 436 0131 6B000000 		.4byte	0x6b
+ 437 0135 E3000000 		.4byte	.LLST6
+ 438 0139 07       		.uleb128 0x7
+ 439 013a 1F000000 		.4byte	.LASF19
+ 440 013e 01       		.byte	0x1
+ 441 013f 21       		.byte	0x21
+ 442 0140 6B000000 		.4byte	0x6b
+ 443 0144 3A010000 		.4byte	.LLST7
+ 444 0148 0A       		.uleb128 0xa
+ 445 0149 4C000000 		.4byte	.LVL9
+ 446 014d 1D020000 		.4byte	0x21d
+ 447 0151 5C010000 		.4byte	0x15c
+ 448 0155 0B       		.uleb128 0xb
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 10
+
+
+ 449 0156 01       		.uleb128 0x1
+ 450 0157 50       		.byte	0x50
+ 451 0158 02       		.uleb128 0x2
+ 452 0159 74       		.byte	0x74
+ 453 015a 00       		.sleb128 0
+ 454 015b 00       		.byte	0
+ 455 015c 0A       		.uleb128 0xa
+ 456 015d 52000000 		.4byte	.LVL10
+ 457 0161 28020000 		.4byte	0x228
+ 458 0165 6F010000 		.4byte	0x16f
+ 459 0169 0B       		.uleb128 0xb
+ 460 016a 01       		.uleb128 0x1
+ 461 016b 50       		.byte	0x50
+ 462 016c 01       		.uleb128 0x1
+ 463 016d 31       		.byte	0x31
+ 464 016e 00       		.byte	0
+ 465 016f 0C       		.uleb128 0xc
+ 466 0170 90000000 		.4byte	.LVL18
+ 467 0174 33020000 		.4byte	0x233
+ 468 0178 00       		.byte	0
+ 469 0179 00       		.byte	0
+ 470 017a 0D       		.uleb128 0xd
+ 471 017b 42000000 		.4byte	.LVL7
+ 472 017f 3E020000 		.4byte	0x23e
+ 473 0183 0B       		.uleb128 0xb
+ 474 0184 01       		.uleb128 0x1
+ 475 0185 50       		.byte	0x50
+ 476 0186 02       		.uleb128 0x2
+ 477 0187 76       		.byte	0x76
+ 478 0188 00       		.sleb128 0
+ 479 0189 00       		.byte	0
+ 480 018a 00       		.byte	0
+ 481 018b 0D       		.uleb128 0xd
+ 482 018c 38000000 		.4byte	.LVL5
+ 483 0190 49020000 		.4byte	0x249
+ 484 0194 0B       		.uleb128 0xb
+ 485 0195 01       		.uleb128 0x1
+ 486 0196 50       		.byte	0x50
+ 487 0197 02       		.uleb128 0x2
+ 488 0198 7A       		.byte	0x7a
+ 489 0199 00       		.sleb128 0
+ 490 019a 00       		.byte	0
+ 491 019b 00       		.byte	0
+ 492 019c 00       		.byte	0
+ 493 019d 00       		.byte	0
+ 494 019e 0E       		.uleb128 0xe
+ 495 019f 62000000 		.4byte	.LASF33
+ 496 01a3 01       		.byte	0x1
+ 497 01a4 2C       		.byte	0x2c
+ 498 01a5 5D000000 		.4byte	0x5d
+ 499 01a9 00000000 		.4byte	.LFB36
+ 500 01ad 2C000000 		.4byte	.LFE36-.LFB36
+ 501 01b1 01       		.uleb128 0x1
+ 502 01b2 9C       		.byte	0x9c
+ 503 01b3 1D020000 		.4byte	0x21d
+ 504 01b7 0C       		.uleb128 0xc
+ 505 01b8 06000000 		.4byte	.LVL27
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 11
+
+
+ 506 01bc 9A000000 		.4byte	0x9a
+ 507 01c0 0A       		.uleb128 0xa
+ 508 01c1 10000000 		.4byte	.LVL28
+ 509 01c5 54020000 		.4byte	0x254
+ 510 01c9 D3010000 		.4byte	0x1d3
+ 511 01cd 0B       		.uleb128 0xb
+ 512 01ce 01       		.uleb128 0x1
+ 513 01cf 50       		.byte	0x50
+ 514 01d0 01       		.uleb128 0x1
+ 515 01d1 30       		.byte	0x30
+ 516 01d2 00       		.byte	0
+ 517 01d3 0A       		.uleb128 0xa
+ 518 01d4 16000000 		.4byte	.LVL29
+ 519 01d8 5F020000 		.4byte	0x25f
+ 520 01dc E6010000 		.4byte	0x1e6
+ 521 01e0 0B       		.uleb128 0xb
+ 522 01e1 01       		.uleb128 0x1
+ 523 01e2 50       		.byte	0x50
+ 524 01e3 01       		.uleb128 0x1
+ 525 01e4 31       		.byte	0x31
+ 526 01e5 00       		.byte	0
+ 527 01e6 0A       		.uleb128 0xa
+ 528 01e7 1E000000 		.4byte	.LVL30
+ 529 01eb 54020000 		.4byte	0x254
+ 530 01ef F9010000 		.4byte	0x1f9
+ 531 01f3 0B       		.uleb128 0xb
+ 532 01f4 01       		.uleb128 0x1
+ 533 01f5 50       		.byte	0x50
+ 534 01f6 01       		.uleb128 0x1
+ 535 01f7 31       		.byte	0x31
+ 536 01f8 00       		.byte	0
+ 537 01f9 0A       		.uleb128 0xa
+ 538 01fa 24000000 		.4byte	.LVL31
+ 539 01fe 5F020000 		.4byte	0x25f
+ 540 0202 0C020000 		.4byte	0x20c
+ 541 0206 0B       		.uleb128 0xb
+ 542 0207 01       		.uleb128 0x1
+ 543 0208 50       		.byte	0x50
+ 544 0209 01       		.uleb128 0x1
+ 545 020a 30       		.byte	0x30
+ 546 020b 00       		.byte	0
+ 547 020c 0D       		.uleb128 0xd
+ 548 020d 2A000000 		.4byte	.LVL32
+ 549 0211 6A020000 		.4byte	0x26a
+ 550 0215 0B       		.uleb128 0xb
+ 551 0216 01       		.uleb128 0x1
+ 552 0217 50       		.byte	0x50
+ 553 0218 02       		.uleb128 0x2
+ 554 0219 08       		.byte	0x8
+ 555 021a 64       		.byte	0x64
+ 556 021b 00       		.byte	0
+ 557 021c 00       		.byte	0
+ 558 021d 0F       		.uleb128 0xf
+ 559 021e AA010000 		.4byte	.LASF20
+ 560 0222 AA010000 		.4byte	.LASF20
+ 561 0226 02       		.byte	0x2
+ 562 0227 33       		.byte	0x33
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 12
+
+
+ 563 0228 0F       		.uleb128 0xf
+ 564 0229 73000000 		.4byte	.LASF21
+ 565 022d 73000000 		.4byte	.LASF21
+ 566 0231 03       		.byte	0x3
+ 567 0232 ED       		.byte	0xed
+ 568 0233 0F       		.uleb128 0xf
+ 569 0234 B8000000 		.4byte	.LASF22
+ 570 0238 B8000000 		.4byte	.LASF22
+ 571 023c 04       		.byte	0x4
+ 572 023d 32       		.byte	0x32
+ 573 023e 0F       		.uleb128 0xf
+ 574 023f 67000000 		.4byte	.LASF23
+ 575 0243 67000000 		.4byte	.LASF23
+ 576 0247 05       		.byte	0x5
+ 577 0248 33       		.byte	0x33
+ 578 0249 0F       		.uleb128 0xf
+ 579 024a C4000000 		.4byte	.LASF24
+ 580 024e C4000000 		.4byte	.LASF24
+ 581 0252 06       		.byte	0x6
+ 582 0253 33       		.byte	0x33
+ 583 0254 0F       		.uleb128 0xf
+ 584 0255 7D000000 		.4byte	.LASF25
+ 585 0259 7D000000 		.4byte	.LASF25
+ 586 025d 07       		.byte	0x7
+ 587 025e 33       		.byte	0x33
+ 588 025f 0F       		.uleb128 0xf
+ 589 0260 84010000 		.4byte	.LASF26
+ 590 0264 84010000 		.4byte	.LASF26
+ 591 0268 08       		.byte	0x8
+ 592 0269 33       		.byte	0x33
+ 593 026a 0F       		.uleb128 0xf
+ 594 026b D3010000 		.4byte	.LASF27
+ 595 026f D3010000 		.4byte	.LASF27
+ 596 0273 03       		.byte	0x3
+ 597 0274 EC       		.byte	0xec
+ 598 0275 00       		.byte	0
+ 599              		.section	.debug_abbrev,"",%progbits
+ 600              	.Ldebug_abbrev0:
+ 601 0000 01       		.uleb128 0x1
+ 602 0001 11       		.uleb128 0x11
+ 603 0002 01       		.byte	0x1
+ 604 0003 25       		.uleb128 0x25
+ 605 0004 0E       		.uleb128 0xe
+ 606 0005 13       		.uleb128 0x13
+ 607 0006 0B       		.uleb128 0xb
+ 608 0007 03       		.uleb128 0x3
+ 609 0008 0E       		.uleb128 0xe
+ 610 0009 1B       		.uleb128 0x1b
+ 611 000a 0E       		.uleb128 0xe
+ 612 000b 55       		.uleb128 0x55
+ 613 000c 17       		.uleb128 0x17
+ 614 000d 11       		.uleb128 0x11
+ 615 000e 01       		.uleb128 0x1
+ 616 000f 10       		.uleb128 0x10
+ 617 0010 17       		.uleb128 0x17
+ 618 0011 00       		.byte	0
+ 619 0012 00       		.byte	0
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 13
+
+
+ 620 0013 02       		.uleb128 0x2
+ 621 0014 24       		.uleb128 0x24
+ 622 0015 00       		.byte	0
+ 623 0016 0B       		.uleb128 0xb
+ 624 0017 0B       		.uleb128 0xb
+ 625 0018 3E       		.uleb128 0x3e
+ 626 0019 0B       		.uleb128 0xb
+ 627 001a 03       		.uleb128 0x3
+ 628 001b 0E       		.uleb128 0xe
+ 629 001c 00       		.byte	0
+ 630 001d 00       		.byte	0
+ 631 001e 03       		.uleb128 0x3
+ 632 001f 24       		.uleb128 0x24
+ 633 0020 00       		.byte	0
+ 634 0021 0B       		.uleb128 0xb
+ 635 0022 0B       		.uleb128 0xb
+ 636 0023 3E       		.uleb128 0x3e
+ 637 0024 0B       		.uleb128 0xb
+ 638 0025 03       		.uleb128 0x3
+ 639 0026 08       		.uleb128 0x8
+ 640 0027 00       		.byte	0
+ 641 0028 00       		.byte	0
+ 642 0029 04       		.uleb128 0x4
+ 643 002a 16       		.uleb128 0x16
+ 644 002b 00       		.byte	0
+ 645 002c 03       		.uleb128 0x3
+ 646 002d 0E       		.uleb128 0xe
+ 647 002e 3A       		.uleb128 0x3a
+ 648 002f 0B       		.uleb128 0xb
+ 649 0030 3B       		.uleb128 0x3b
+ 650 0031 05       		.uleb128 0x5
+ 651 0032 49       		.uleb128 0x49
+ 652 0033 13       		.uleb128 0x13
+ 653 0034 00       		.byte	0
+ 654 0035 00       		.byte	0
+ 655 0036 05       		.uleb128 0x5
+ 656 0037 2E       		.uleb128 0x2e
+ 657 0038 01       		.byte	0x1
+ 658 0039 3F       		.uleb128 0x3f
+ 659 003a 19       		.uleb128 0x19
+ 660 003b 03       		.uleb128 0x3
+ 661 003c 0E       		.uleb128 0xe
+ 662 003d 3A       		.uleb128 0x3a
+ 663 003e 0B       		.uleb128 0xb
+ 664 003f 3B       		.uleb128 0x3b
+ 665 0040 0B       		.uleb128 0xb
+ 666 0041 27       		.uleb128 0x27
+ 667 0042 19       		.uleb128 0x19
+ 668 0043 49       		.uleb128 0x49
+ 669 0044 13       		.uleb128 0x13
+ 670 0045 11       		.uleb128 0x11
+ 671 0046 01       		.uleb128 0x1
+ 672 0047 12       		.uleb128 0x12
+ 673 0048 06       		.uleb128 0x6
+ 674 0049 40       		.uleb128 0x40
+ 675 004a 18       		.uleb128 0x18
+ 676 004b 9742     		.uleb128 0x2117
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 14
+
+
+ 677 004d 19       		.uleb128 0x19
+ 678 004e 01       		.uleb128 0x1
+ 679 004f 13       		.uleb128 0x13
+ 680 0050 00       		.byte	0
+ 681 0051 00       		.byte	0
+ 682 0052 06       		.uleb128 0x6
+ 683 0053 0B       		.uleb128 0xb
+ 684 0054 01       		.byte	0x1
+ 685 0055 55       		.uleb128 0x55
+ 686 0056 17       		.uleb128 0x17
+ 687 0057 00       		.byte	0
+ 688 0058 00       		.byte	0
+ 689 0059 07       		.uleb128 0x7
+ 690 005a 34       		.uleb128 0x34
+ 691 005b 00       		.byte	0
+ 692 005c 03       		.uleb128 0x3
+ 693 005d 0E       		.uleb128 0xe
+ 694 005e 3A       		.uleb128 0x3a
+ 695 005f 0B       		.uleb128 0xb
+ 696 0060 3B       		.uleb128 0x3b
+ 697 0061 0B       		.uleb128 0xb
+ 698 0062 49       		.uleb128 0x49
+ 699 0063 13       		.uleb128 0x13
+ 700 0064 02       		.uleb128 0x2
+ 701 0065 17       		.uleb128 0x17
+ 702 0066 00       		.byte	0
+ 703 0067 00       		.byte	0
+ 704 0068 08       		.uleb128 0x8
+ 705 0069 0B       		.uleb128 0xb
+ 706 006a 01       		.byte	0x1
+ 707 006b 55       		.uleb128 0x55
+ 708 006c 17       		.uleb128 0x17
+ 709 006d 01       		.uleb128 0x1
+ 710 006e 13       		.uleb128 0x13
+ 711 006f 00       		.byte	0
+ 712 0070 00       		.byte	0
+ 713 0071 09       		.uleb128 0x9
+ 714 0072 34       		.uleb128 0x34
+ 715 0073 00       		.byte	0
+ 716 0074 03       		.uleb128 0x3
+ 717 0075 08       		.uleb128 0x8
+ 718 0076 3A       		.uleb128 0x3a
+ 719 0077 0B       		.uleb128 0xb
+ 720 0078 3B       		.uleb128 0x3b
+ 721 0079 0B       		.uleb128 0xb
+ 722 007a 49       		.uleb128 0x49
+ 723 007b 13       		.uleb128 0x13
+ 724 007c 02       		.uleb128 0x2
+ 725 007d 17       		.uleb128 0x17
+ 726 007e 00       		.byte	0
+ 727 007f 00       		.byte	0
+ 728 0080 0A       		.uleb128 0xa
+ 729 0081 898201   		.uleb128 0x4109
+ 730 0084 01       		.byte	0x1
+ 731 0085 11       		.uleb128 0x11
+ 732 0086 01       		.uleb128 0x1
+ 733 0087 31       		.uleb128 0x31
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 15
+
+
+ 734 0088 13       		.uleb128 0x13
+ 735 0089 01       		.uleb128 0x1
+ 736 008a 13       		.uleb128 0x13
+ 737 008b 00       		.byte	0
+ 738 008c 00       		.byte	0
+ 739 008d 0B       		.uleb128 0xb
+ 740 008e 8A8201   		.uleb128 0x410a
+ 741 0091 00       		.byte	0
+ 742 0092 02       		.uleb128 0x2
+ 743 0093 18       		.uleb128 0x18
+ 744 0094 9142     		.uleb128 0x2111
+ 745 0096 18       		.uleb128 0x18
+ 746 0097 00       		.byte	0
+ 747 0098 00       		.byte	0
+ 748 0099 0C       		.uleb128 0xc
+ 749 009a 898201   		.uleb128 0x4109
+ 750 009d 00       		.byte	0
+ 751 009e 11       		.uleb128 0x11
+ 752 009f 01       		.uleb128 0x1
+ 753 00a0 31       		.uleb128 0x31
+ 754 00a1 13       		.uleb128 0x13
+ 755 00a2 00       		.byte	0
+ 756 00a3 00       		.byte	0
+ 757 00a4 0D       		.uleb128 0xd
+ 758 00a5 898201   		.uleb128 0x4109
+ 759 00a8 01       		.byte	0x1
+ 760 00a9 11       		.uleb128 0x11
+ 761 00aa 01       		.uleb128 0x1
+ 762 00ab 31       		.uleb128 0x31
+ 763 00ac 13       		.uleb128 0x13
+ 764 00ad 00       		.byte	0
+ 765 00ae 00       		.byte	0
+ 766 00af 0E       		.uleb128 0xe
+ 767 00b0 2E       		.uleb128 0x2e
+ 768 00b1 01       		.byte	0x1
+ 769 00b2 3F       		.uleb128 0x3f
+ 770 00b3 19       		.uleb128 0x19
+ 771 00b4 03       		.uleb128 0x3
+ 772 00b5 0E       		.uleb128 0xe
+ 773 00b6 3A       		.uleb128 0x3a
+ 774 00b7 0B       		.uleb128 0xb
+ 775 00b8 3B       		.uleb128 0x3b
+ 776 00b9 0B       		.uleb128 0xb
+ 777 00ba 27       		.uleb128 0x27
+ 778 00bb 19       		.uleb128 0x19
+ 779 00bc 49       		.uleb128 0x49
+ 780 00bd 13       		.uleb128 0x13
+ 781 00be 8701     		.uleb128 0x87
+ 782 00c0 19       		.uleb128 0x19
+ 783 00c1 11       		.uleb128 0x11
+ 784 00c2 01       		.uleb128 0x1
+ 785 00c3 12       		.uleb128 0x12
+ 786 00c4 06       		.uleb128 0x6
+ 787 00c5 40       		.uleb128 0x40
+ 788 00c6 18       		.uleb128 0x18
+ 789 00c7 9742     		.uleb128 0x2117
+ 790 00c9 19       		.uleb128 0x19
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 16
+
+
+ 791 00ca 01       		.uleb128 0x1
+ 792 00cb 13       		.uleb128 0x13
+ 793 00cc 00       		.byte	0
+ 794 00cd 00       		.byte	0
+ 795 00ce 0F       		.uleb128 0xf
+ 796 00cf 2E       		.uleb128 0x2e
+ 797 00d0 00       		.byte	0
+ 798 00d1 3F       		.uleb128 0x3f
+ 799 00d2 19       		.uleb128 0x19
+ 800 00d3 3C       		.uleb128 0x3c
+ 801 00d4 19       		.uleb128 0x19
+ 802 00d5 6E       		.uleb128 0x6e
+ 803 00d6 0E       		.uleb128 0xe
+ 804 00d7 03       		.uleb128 0x3
+ 805 00d8 0E       		.uleb128 0xe
+ 806 00d9 3A       		.uleb128 0x3a
+ 807 00da 0B       		.uleb128 0xb
+ 808 00db 3B       		.uleb128 0x3b
+ 809 00dc 0B       		.uleb128 0xb
+ 810 00dd 00       		.byte	0
+ 811 00de 00       		.byte	0
+ 812 00df 00       		.byte	0
+ 813              		.section	.debug_loc,"",%progbits
+ 814              	.Ldebug_loc0:
+ 815              	.LLST0:
+ 816 0000 0C000000 		.4byte	.LVL0
+ 817 0004 12000000 		.4byte	.LVL1
+ 818 0008 0200     		.2byte	0x2
+ 819 000a 30       		.byte	0x30
+ 820 000b 9F       		.byte	0x9f
+ 821 000c 12000000 		.4byte	.LVL1
+ 822 0010 B8000000 		.4byte	.LVL26
+ 823 0014 0100     		.2byte	0x1
+ 824 0016 5A       		.byte	0x5a
+ 825 0017 00000000 		.4byte	0
+ 826 001b 00000000 		.4byte	0
+ 827              	.LLST1:
+ 828 001f 1A000000 		.4byte	.LVL2
+ 829 0023 AC000000 		.4byte	.LVL23
+ 830 0027 0100     		.2byte	0x1
+ 831 0029 5B       		.byte	0x5b
+ 832 002a B6000000 		.4byte	.LVL24
+ 833 002e B8000000 		.4byte	.LVL25
+ 834 0032 0100     		.2byte	0x1
+ 835 0034 5B       		.byte	0x5b
+ 836 0035 00000000 		.4byte	0
+ 837 0039 00000000 		.4byte	0
+ 838              	.LLST2:
+ 839 003d 2A000000 		.4byte	.LVL3
+ 840 0041 AC000000 		.4byte	.LVL23
+ 841 0045 0100     		.2byte	0x1
+ 842 0047 57       		.byte	0x57
+ 843 0048 B6000000 		.4byte	.LVL24
+ 844 004c B8000000 		.4byte	.LVL25
+ 845 0050 0100     		.2byte	0x1
+ 846 0052 57       		.byte	0x57
+ 847 0053 00000000 		.4byte	0
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 17
+
+
+ 848 0057 00000000 		.4byte	0
+ 849              	.LLST3:
+ 850 005b 32000000 		.4byte	.LVL4
+ 851 005f AC000000 		.4byte	.LVL23
+ 852 0063 0100     		.2byte	0x1
+ 853 0065 59       		.byte	0x59
+ 854 0066 B6000000 		.4byte	.LVL24
+ 855 006a B8000000 		.4byte	.LVL25
+ 856 006e 0100     		.2byte	0x1
+ 857 0070 59       		.byte	0x59
+ 858 0071 00000000 		.4byte	0
+ 859 0075 00000000 		.4byte	0
+ 860              	.LLST4:
+ 861 0079 38000000 		.4byte	.LVL5
+ 862 007d 3C000000 		.4byte	.LVL6
+ 863 0081 0200     		.2byte	0x2
+ 864 0083 30       		.byte	0x30
+ 865 0084 9F       		.byte	0x9f
+ 866 0085 3C000000 		.4byte	.LVL6
+ 867 0089 9E000000 		.4byte	.LVL21
+ 868 008d 0100     		.2byte	0x1
+ 869 008f 56       		.byte	0x56
+ 870 0090 A0000000 		.4byte	.LVL22
+ 871 0094 AC000000 		.4byte	.LVL23
+ 872 0098 0100     		.2byte	0x1
+ 873 009a 56       		.byte	0x56
+ 874 009b B6000000 		.4byte	.LVL24
+ 875 009f B8000000 		.4byte	.LVL25
+ 876 00a3 0100     		.2byte	0x1
+ 877 00a5 56       		.byte	0x56
+ 878 00a6 00000000 		.4byte	0
+ 879 00aa 00000000 		.4byte	0
+ 880              	.LLST5:
+ 881 00ae 42000000 		.4byte	.LVL7
+ 882 00b2 46000000 		.4byte	.LVL8
+ 883 00b6 0200     		.2byte	0x2
+ 884 00b8 30       		.byte	0x30
+ 885 00b9 9F       		.byte	0x9f
+ 886 00ba 46000000 		.4byte	.LVL8
+ 887 00be 96000000 		.4byte	.LVL19
+ 888 00c2 0100     		.2byte	0x1
+ 889 00c4 54       		.byte	0x54
+ 890 00c5 98000000 		.4byte	.LVL20
+ 891 00c9 A0000000 		.4byte	.LVL22
+ 892 00cd 0100     		.2byte	0x1
+ 893 00cf 54       		.byte	0x54
+ 894 00d0 B6000000 		.4byte	.LVL24
+ 895 00d4 B8000000 		.4byte	.LVL25
+ 896 00d8 0100     		.2byte	0x1
+ 897 00da 54       		.byte	0x54
+ 898 00db 00000000 		.4byte	0
+ 899 00df 00000000 		.4byte	0
+ 900              	.LLST6:
+ 901 00e3 52000000 		.4byte	.LVL10
+ 902 00e7 64000000 		.4byte	.LVL11
+ 903 00eb 0200     		.2byte	0x2
+ 904 00ed 30       		.byte	0x30
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 18
+
+
+ 905 00ee 9F       		.byte	0x9f
+ 906 00ef 64000000 		.4byte	.LVL11
+ 907 00f3 72000000 		.4byte	.LVL12
+ 908 00f7 0100     		.2byte	0x1
+ 909 00f9 55       		.byte	0x55
+ 910 00fa 74000000 		.4byte	.LVL13
+ 911 00fe 82000000 		.4byte	.LVL14
+ 912 0102 0100     		.2byte	0x1
+ 913 0104 55       		.byte	0x55
+ 914 0105 84000000 		.4byte	.LVL15
+ 915 0109 86000000 		.4byte	.LVL16
+ 916 010d 0100     		.2byte	0x1
+ 917 010f 55       		.byte	0x55
+ 918 0110 86000000 		.4byte	.LVL16
+ 919 0114 8C000000 		.4byte	.LVL17
+ 920 0118 0200     		.2byte	0x2
+ 921 011a 30       		.byte	0x30
+ 922 011b 9F       		.byte	0x9f
+ 923 011c 8C000000 		.4byte	.LVL17
+ 924 0120 98000000 		.4byte	.LVL20
+ 925 0124 0100     		.2byte	0x1
+ 926 0126 55       		.byte	0x55
+ 927 0127 B6000000 		.4byte	.LVL24
+ 928 012b B8000000 		.4byte	.LVL25
+ 929 012f 0100     		.2byte	0x1
+ 930 0131 55       		.byte	0x55
+ 931 0132 00000000 		.4byte	0
+ 932 0136 00000000 		.4byte	0
+ 933              	.LLST7:
+ 934 013a 90000000 		.4byte	.LVL18
+ 935 013e 98000000 		.4byte	.LVL20
+ 936 0142 0100     		.2byte	0x1
+ 937 0144 50       		.byte	0x50
+ 938 0145 B6000000 		.4byte	.LVL24
+ 939 0149 B8000000 		.4byte	.LVL25
+ 940 014d 0100     		.2byte	0x1
+ 941 014f 50       		.byte	0x50
+ 942 0150 00000000 		.4byte	0
+ 943 0154 00000000 		.4byte	0
+ 944              		.section	.debug_aranges,"",%progbits
+ 945 0000 24000000 		.4byte	0x24
+ 946 0004 0200     		.2byte	0x2
+ 947 0006 00000000 		.4byte	.Ldebug_info0
+ 948 000a 04       		.byte	0x4
+ 949 000b 00       		.byte	0
+ 950 000c 0000     		.2byte	0
+ 951 000e 0000     		.2byte	0
+ 952 0010 00000000 		.4byte	.LFB35
+ 953 0014 C4000000 		.4byte	.LFE35-.LFB35
+ 954 0018 00000000 		.4byte	.LFB36
+ 955 001c 2C000000 		.4byte	.LFE36-.LFB36
+ 956 0020 00000000 		.4byte	0
+ 957 0024 00000000 		.4byte	0
+ 958              		.section	.debug_ranges,"",%progbits
+ 959              	.Ldebug_ranges0:
+ 960 0000 0C000000 		.4byte	.LBB2
+ 961 0004 B2000000 		.4byte	.LBE2
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 19
+
+
+ 962 0008 B4000000 		.4byte	.LBB11
+ 963 000c B8000000 		.4byte	.LBE11
+ 964 0010 00000000 		.4byte	0
+ 965 0014 00000000 		.4byte	0
+ 966 0018 12000000 		.4byte	.LBB3
+ 967 001c A4000000 		.4byte	.LBE3
+ 968 0020 B6000000 		.4byte	.LBB10
+ 969 0024 B8000000 		.4byte	.LBE10
+ 970 0028 00000000 		.4byte	0
+ 971 002c 00000000 		.4byte	0
+ 972 0030 38000000 		.4byte	.LBB4
+ 973 0034 A4000000 		.4byte	.LBE4
+ 974 0038 B6000000 		.4byte	.LBB9
+ 975 003c B8000000 		.4byte	.LBE9
+ 976 0040 00000000 		.4byte	0
+ 977 0044 00000000 		.4byte	0
+ 978 0048 42000000 		.4byte	.LBB5
+ 979 004c 9C000000 		.4byte	.LBE5
+ 980 0050 B6000000 		.4byte	.LBB8
+ 981 0054 B8000000 		.4byte	.LBE8
+ 982 0058 00000000 		.4byte	0
+ 983 005c 00000000 		.4byte	0
+ 984 0060 46000000 		.4byte	.LBB6
+ 985 0064 94000000 		.4byte	.LBE6
+ 986 0068 B6000000 		.4byte	.LBB7
+ 987 006c B8000000 		.4byte	.LBE7
+ 988 0070 00000000 		.4byte	0
+ 989 0074 00000000 		.4byte	0
+ 990 0078 00000000 		.4byte	.LFB35
+ 991 007c C4000000 		.4byte	.LFE35
+ 992 0080 00000000 		.4byte	.LFB36
+ 993 0084 2C000000 		.4byte	.LFE36
+ 994 0088 00000000 		.4byte	0
+ 995 008c 00000000 		.4byte	0
+ 996              		.section	.debug_line,"",%progbits
+ 997              	.Ldebug_line0:
+ 998 0000 14010000 		.section	.debug_str,"MS",%progbits,1
+ 998      02009500 
+ 998      00000201 
+ 998      FB0E0D00 
+ 998      01010101 
+ 999              	.LASF32:
+ 1000 0000 74657374 		.ascii	"test_74hc85\000"
+ 1000      5F373468 
+ 1000      63383500 
+ 1001              	.LASF3:
+ 1002 000c 73686F72 		.ascii	"short unsigned int\000"
+ 1002      7420756E 
+ 1002      7369676E 
+ 1002      65642069 
+ 1002      6E7400
+ 1003              	.LASF19:
+ 1004 001f 61637475 		.ascii	"actual\000"
+ 1004      616C00
+ 1005              	.LASF9:
+ 1006 0026 666C6F61 		.ascii	"float\000"
+ 1006      7400
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 20
+
+
+ 1007              	.LASF1:
+ 1008 002c 756E7369 		.ascii	"unsigned char\000"
+ 1008      676E6564 
+ 1008      20636861 
+ 1008      7200
+ 1009              	.LASF18:
+ 1010 003a 65787065 		.ascii	"expected\000"
+ 1010      63746564 
+ 1010      00
+ 1011              	.LASF5:
+ 1012 0043 6C6F6E67 		.ascii	"long unsigned int\000"
+ 1012      20756E73 
+ 1012      69676E65 
+ 1012      6420696E 
+ 1012      7400
+ 1013              	.LASF31:
+ 1014 0055 75696E74 		.ascii	"uint8\000"
+ 1014      3800
+ 1015              	.LASF10:
+ 1016 005b 646F7562 		.ascii	"double\000"
+ 1016      6C6500
+ 1017              	.LASF33:
+ 1018 0062 6D61696E 		.ascii	"main\000"
+ 1018      00
+ 1019              	.LASF23:
+ 1020 0067 425F4F55 		.ascii	"B_OUT_Write\000"
+ 1020      545F5772 
+ 1020      69746500 
+ 1021              	.LASF21:
+ 1022 0073 43794465 		.ascii	"CyDelayUs\000"
+ 1022      6C617955 
+ 1022      7300
+ 1023              	.LASF25:
+ 1024 007d 4C45445F 		.ascii	"LED_OK_Write\000"
+ 1024      4F4B5F57 
+ 1024      72697465 
+ 1024      00
+ 1025              	.LASF14:
+ 1026 008a 63617363 		.ascii	"casc\000"
+ 1026      00
+ 1027              	.LASF8:
+ 1028 008f 756E7369 		.ascii	"unsigned int\000"
+ 1028      676E6564 
+ 1028      20696E74 
+ 1028      00
+ 1029              	.LASF15:
+ 1030 009c 695F6C74 		.ascii	"i_lt\000"
+ 1030      00
+ 1031              	.LASF7:
+ 1032 00a1 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1032      206C6F6E 
+ 1032      6720756E 
+ 1032      7369676E 
+ 1032      65642069 
+ 1033              	.LASF22:
+ 1034 00b8 434D505F 		.ascii	"CMP_IN_Read\000"
+ 1034      494E5F52 
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 21
+
+
+ 1034      65616400 
+ 1035              	.LASF24:
+ 1036 00c4 43415343 		.ascii	"CASC_OUT_Write\000"
+ 1036      5F4F5554 
+ 1036      5F577269 
+ 1036      746500
+ 1037              	.LASF28:
+ 1038 00d3 474E5520 		.ascii	"GNU C11 5.4.1 20160609 (release) [ARM/embedded-5-br"
+ 1038      43313120 
+ 1038      352E342E 
+ 1038      31203230 
+ 1038      31363036 
+ 1039 0106 616E6368 		.ascii	"anch revision 237715] -mcpu=cortex-m0 -mthumb -g -O"
+ 1039      20726576 
+ 1039      6973696F 
+ 1039      6E203233 
+ 1039      37373135 
+ 1040 0139 67202D66 		.ascii	"g -ffunction-sections -ffat-lto-objects\000"
+ 1040      66756E63 
+ 1040      74696F6E 
+ 1040      2D736563 
+ 1040      74696F6E 
+ 1041              	.LASF12:
+ 1042 0161 73697A65 		.ascii	"sizetype\000"
+ 1042      74797065 
+ 1042      00
+ 1043              	.LASF6:
+ 1044 016a 6C6F6E67 		.ascii	"long long int\000"
+ 1044      206C6F6E 
+ 1044      6720696E 
+ 1044      7400
+ 1045              	.LASF29:
+ 1046 0178 6D61696E 		.ascii	"main.c\000"
+ 1046      2E6300
+ 1047              	.LASF11:
+ 1048 017f 63686172 		.ascii	"char\000"
+ 1048      00
+ 1049              	.LASF26:
+ 1050 0184 4C45445F 		.ascii	"LED_ERR_Write\000"
+ 1050      4552525F 
+ 1050      57726974 
+ 1050      6500
+ 1051              	.LASF2:
+ 1052 0192 73686F72 		.ascii	"short int\000"
+ 1052      7420696E 
+ 1052      7400
+ 1053              	.LASF16:
+ 1054 019c 695F6571 		.ascii	"i_eq\000"
+ 1054      00
+ 1055              	.LASF4:
+ 1056 01a1 6C6F6E67 		.ascii	"long int\000"
+ 1056      20696E74 
+ 1056      00
+ 1057              	.LASF20:
+ 1058 01aa 415F4F55 		.ascii	"A_OUT_Write\000"
+ 1058      545F5772 
+ 1058      69746500 
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccyLmKLf.s 			page 22
+
+
+ 1059              	.LASF13:
+ 1060 01b6 6C6F6E67 		.ascii	"long double\000"
+ 1060      20646F75 
+ 1060      626C6500 
+ 1061              	.LASF0:
+ 1062 01c2 7369676E 		.ascii	"signed char\000"
+ 1062      65642063 
+ 1062      68617200 
+ 1063              	.LASF17:
+ 1064 01ce 695F6774 		.ascii	"i_gt\000"
+ 1064      00
+ 1065              	.LASF27:
+ 1066 01d3 43794465 		.ascii	"CyDelay\000"
+ 1066      6C617900 
+ 1067              	.LASF30:
+ 1068 01db 433A5C55 		.ascii	"C:\\Users\\User\\OneDrive\\Documents\\pok\\pok_ispu"
+ 1068      73657273 
+ 1068      5C557365 
+ 1068      725C4F6E 
+ 1068      65447269 
+ 1069 0208 745C6973 		.ascii	"t\\isput\\isput.cydsn\000"
+ 1069      7075745C 
+ 1069      69737075 
+ 1069      742E6379 
+ 1069      64736E00 
+ 1070              		.ident	"GCC: (GNU Tools for ARM Embedded Processors) 5.4.1 20160609 (release) [ARM/embedded-5-bran

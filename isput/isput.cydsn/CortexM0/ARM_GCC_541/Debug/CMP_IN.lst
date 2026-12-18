@@ -1,0 +1,1174 @@
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 1
+
+
+   1              		.syntax unified
+   2              		.cpu cortex-m0
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.thumb
+  14              		.syntax unified
+  15              		.file	"CMP_IN.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.section	.text.CMP_IN_SetDriveMode,"ax",%progbits
+  20              		.align	2
+  21              		.global	CMP_IN_SetDriveMode
+  22              		.code	16
+  23              		.thumb_func
+  24              		.type	CMP_IN_SetDriveMode, %function
+  25              	CMP_IN_SetDriveMode:
+  26              	.LFB0:
+  27              		.file 1 "Generated_Source\\PSoC4\\CMP_IN.c"
+   1:Generated_Source\PSoC4/CMP_IN.c **** /*******************************************************************************
+   2:Generated_Source\PSoC4/CMP_IN.c **** * File Name: CMP_IN.c  
+   3:Generated_Source\PSoC4/CMP_IN.c **** * Version 2.20
+   4:Generated_Source\PSoC4/CMP_IN.c **** *
+   5:Generated_Source\PSoC4/CMP_IN.c **** * Description:
+   6:Generated_Source\PSoC4/CMP_IN.c **** *  This file contains API to enable firmware control of a Pins component.
+   7:Generated_Source\PSoC4/CMP_IN.c **** *
+   8:Generated_Source\PSoC4/CMP_IN.c **** ********************************************************************************
+   9:Generated_Source\PSoC4/CMP_IN.c **** * Copyright 2008-2015, Cypress Semiconductor Corporation.  All rights reserved.
+  10:Generated_Source\PSoC4/CMP_IN.c **** * You may use this file only in accordance with the license, terms, conditions, 
+  11:Generated_Source\PSoC4/CMP_IN.c **** * disclaimers, and limitations in the end user license agreement accompanying 
+  12:Generated_Source\PSoC4/CMP_IN.c **** * the software package with which this file was provided.
+  13:Generated_Source\PSoC4/CMP_IN.c **** *******************************************************************************/
+  14:Generated_Source\PSoC4/CMP_IN.c **** 
+  15:Generated_Source\PSoC4/CMP_IN.c **** #include "cytypes.h"
+  16:Generated_Source\PSoC4/CMP_IN.c **** #include "CMP_IN.h"
+  17:Generated_Source\PSoC4/CMP_IN.c **** 
+  18:Generated_Source\PSoC4/CMP_IN.c **** 
+  19:Generated_Source\PSoC4/CMP_IN.c **** #if defined(CMP_IN__PC)
+  20:Generated_Source\PSoC4/CMP_IN.c ****     #define CMP_IN_SetP4PinDriveMode(shift, mode)  \
+  21:Generated_Source\PSoC4/CMP_IN.c ****     do { \
+  22:Generated_Source\PSoC4/CMP_IN.c ****         CMP_IN_PC =   (CMP_IN_PC & \
+  23:Generated_Source\PSoC4/CMP_IN.c ****                                 (uint32)(~(uint32)(CMP_IN_DRIVE_MODE_IND_MASK << \
+  24:Generated_Source\PSoC4/CMP_IN.c ****                                 (CMP_IN_DRIVE_MODE_BITS * (shift))))) | \
+  25:Generated_Source\PSoC4/CMP_IN.c ****                                 (uint32)((uint32)(mode) << \
+  26:Generated_Source\PSoC4/CMP_IN.c ****                                 (CMP_IN_DRIVE_MODE_BITS * (shift))); \
+  27:Generated_Source\PSoC4/CMP_IN.c ****     } while (0)
+  28:Generated_Source\PSoC4/CMP_IN.c **** #else
+  29:Generated_Source\PSoC4/CMP_IN.c ****     #if (CY_PSOC4_4200L)
+  30:Generated_Source\PSoC4/CMP_IN.c ****         #define CMP_IN_SetP4PinDriveMode(shift, mode)  \
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 2
+
+
+  31:Generated_Source\PSoC4/CMP_IN.c ****         do { \
+  32:Generated_Source\PSoC4/CMP_IN.c ****             CMP_IN_USBIO_CTRL_REG = (CMP_IN_USBIO_CTRL_REG & \
+  33:Generated_Source\PSoC4/CMP_IN.c ****                                     (uint32)(~(uint32)(CMP_IN_DRIVE_MODE_IND_MASK << \
+  34:Generated_Source\PSoC4/CMP_IN.c ****                                     (CMP_IN_DRIVE_MODE_BITS * (shift))))) | \
+  35:Generated_Source\PSoC4/CMP_IN.c ****                                     (uint32)((uint32)(mode) << \
+  36:Generated_Source\PSoC4/CMP_IN.c ****                                     (CMP_IN_DRIVE_MODE_BITS * (shift))); \
+  37:Generated_Source\PSoC4/CMP_IN.c ****         } while (0)
+  38:Generated_Source\PSoC4/CMP_IN.c ****     #endif
+  39:Generated_Source\PSoC4/CMP_IN.c **** #endif
+  40:Generated_Source\PSoC4/CMP_IN.c ****   
+  41:Generated_Source\PSoC4/CMP_IN.c **** 
+  42:Generated_Source\PSoC4/CMP_IN.c **** #if defined(CMP_IN__PC) || (CY_PSOC4_4200L) 
+  43:Generated_Source\PSoC4/CMP_IN.c ****     /*******************************************************************************
+  44:Generated_Source\PSoC4/CMP_IN.c ****     * Function Name: CMP_IN_SetDriveMode
+  45:Generated_Source\PSoC4/CMP_IN.c ****     ****************************************************************************//**
+  46:Generated_Source\PSoC4/CMP_IN.c ****     *
+  47:Generated_Source\PSoC4/CMP_IN.c ****     * \brief Sets the drive mode for each of the Pins component's pins.
+  48:Generated_Source\PSoC4/CMP_IN.c ****     * 
+  49:Generated_Source\PSoC4/CMP_IN.c ****     * <b>Note</b> This affects all pins in the Pins component instance. Use the
+  50:Generated_Source\PSoC4/CMP_IN.c ****     * Per-Pin APIs if you wish to control individual pin's drive modes.
+  51:Generated_Source\PSoC4/CMP_IN.c ****     *
+  52:Generated_Source\PSoC4/CMP_IN.c ****     * <b>Note</b> USBIOs have limited drive functionality. Refer to the Drive Mode
+  53:Generated_Source\PSoC4/CMP_IN.c ****     * parameter for more information.
+  54:Generated_Source\PSoC4/CMP_IN.c ****     *
+  55:Generated_Source\PSoC4/CMP_IN.c ****     * \param mode
+  56:Generated_Source\PSoC4/CMP_IN.c ****     *  Mode for the selected signals. Valid options are documented in 
+  57:Generated_Source\PSoC4/CMP_IN.c ****     *  \ref driveMode.
+  58:Generated_Source\PSoC4/CMP_IN.c ****     *
+  59:Generated_Source\PSoC4/CMP_IN.c ****     * \return
+  60:Generated_Source\PSoC4/CMP_IN.c ****     *  None
+  61:Generated_Source\PSoC4/CMP_IN.c ****     *
+  62:Generated_Source\PSoC4/CMP_IN.c ****     * \sideeffect
+  63:Generated_Source\PSoC4/CMP_IN.c ****     *  If you use read-modify-write operations that are not atomic, the ISR can
+  64:Generated_Source\PSoC4/CMP_IN.c ****     *  cause corruption of this function. An ISR that interrupts this function 
+  65:Generated_Source\PSoC4/CMP_IN.c ****     *  and performs writes to the Pins component Drive Mode registers can cause 
+  66:Generated_Source\PSoC4/CMP_IN.c ****     *  corrupted port data. To avoid this issue, you should either use the Per-Pin
+  67:Generated_Source\PSoC4/CMP_IN.c ****     *  APIs (primary method) or disable interrupts around this function.
+  68:Generated_Source\PSoC4/CMP_IN.c ****     *
+  69:Generated_Source\PSoC4/CMP_IN.c ****     * \funcusage
+  70:Generated_Source\PSoC4/CMP_IN.c ****     *  \snippet CMP_IN_SUT.c usage_CMP_IN_SetDriveMode
+  71:Generated_Source\PSoC4/CMP_IN.c ****     *******************************************************************************/
+  72:Generated_Source\PSoC4/CMP_IN.c ****     void CMP_IN_SetDriveMode(uint8 mode)
+  73:Generated_Source\PSoC4/CMP_IN.c ****     {
+  28              		.loc 1 73 0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		@ link register save eliminated.
+  33              	.LVL0:
+  74:Generated_Source\PSoC4/CMP_IN.c **** 		CMP_IN_SetP4PinDriveMode(CMP_IN__0__SHIFT, mode);
+  34              		.loc 1 74 0
+  35 0000 094B     		ldr	r3, .L2
+  36 0002 1A68     		ldr	r2, [r3]
+  37 0004 0721     		movs	r1, #7
+  38 0006 8A43     		bics	r2, r1
+  39 0008 0243     		orrs	r2, r0
+  40 000a 1A60     		str	r2, [r3]
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 3
+
+
+  75:Generated_Source\PSoC4/CMP_IN.c **** 		CMP_IN_SetP4PinDriveMode(CMP_IN__1__SHIFT, mode);
+  41              		.loc 1 75 0
+  42 000c 1A68     		ldr	r2, [r3]
+  43 000e 3131     		adds	r1, r1, #49
+  44 0010 8A43     		bics	r2, r1
+  45 0012 C100     		lsls	r1, r0, #3
+  46 0014 0A43     		orrs	r2, r1
+  47 0016 1A60     		str	r2, [r3]
+  76:Generated_Source\PSoC4/CMP_IN.c **** 		CMP_IN_SetP4PinDriveMode(CMP_IN__2__SHIFT, mode);
+  48              		.loc 1 76 0
+  49 0018 1968     		ldr	r1, [r3]
+  50 001a 044A     		ldr	r2, .L2+4
+  51 001c 0A40     		ands	r2, r1
+  52 001e 8001     		lsls	r0, r0, #6
+  53              	.LVL1:
+  54 0020 1043     		orrs	r0, r2
+  55 0022 1860     		str	r0, [r3]
+  77:Generated_Source\PSoC4/CMP_IN.c ****     }
+  56              		.loc 1 77 0
+  57              		@ sp needed
+  58 0024 7047     		bx	lr
+  59              	.L3:
+  60 0026 C046     		.align	2
+  61              	.L2:
+  62 0028 08000440 		.word	1074003976
+  63 002c 3FFEFFFF 		.word	-449
+  64              		.cfi_endproc
+  65              	.LFE0:
+  66              		.size	CMP_IN_SetDriveMode, .-CMP_IN_SetDriveMode
+  67              		.section	.text.CMP_IN_Write,"ax",%progbits
+  68              		.align	2
+  69              		.global	CMP_IN_Write
+  70              		.code	16
+  71              		.thumb_func
+  72              		.type	CMP_IN_Write, %function
+  73              	CMP_IN_Write:
+  74              	.LFB1:
+  78:Generated_Source\PSoC4/CMP_IN.c **** #endif
+  79:Generated_Source\PSoC4/CMP_IN.c **** 
+  80:Generated_Source\PSoC4/CMP_IN.c **** 
+  81:Generated_Source\PSoC4/CMP_IN.c **** /*******************************************************************************
+  82:Generated_Source\PSoC4/CMP_IN.c **** * Function Name: CMP_IN_Write
+  83:Generated_Source\PSoC4/CMP_IN.c **** ****************************************************************************//**
+  84:Generated_Source\PSoC4/CMP_IN.c **** *
+  85:Generated_Source\PSoC4/CMP_IN.c **** * \brief Writes the value to the physical port (data output register), masking
+  86:Generated_Source\PSoC4/CMP_IN.c **** *  and shifting the bits appropriately. 
+  87:Generated_Source\PSoC4/CMP_IN.c **** *
+  88:Generated_Source\PSoC4/CMP_IN.c **** * The data output register controls the signal applied to the physical pin in 
+  89:Generated_Source\PSoC4/CMP_IN.c **** * conjunction with the drive mode parameter. This function avoids changing 
+  90:Generated_Source\PSoC4/CMP_IN.c **** * other bits in the port by using the appropriate method (read-modify-write or
+  91:Generated_Source\PSoC4/CMP_IN.c **** * bit banding).
+  92:Generated_Source\PSoC4/CMP_IN.c **** *
+  93:Generated_Source\PSoC4/CMP_IN.c **** * <b>Note</b> This function should not be used on a hardware digital output pin 
+  94:Generated_Source\PSoC4/CMP_IN.c **** * as it is driven by the hardware signal attached to it.
+  95:Generated_Source\PSoC4/CMP_IN.c **** *
+  96:Generated_Source\PSoC4/CMP_IN.c **** * \param value
+  97:Generated_Source\PSoC4/CMP_IN.c **** *  Value to write to the component instance.
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 4
+
+
+  98:Generated_Source\PSoC4/CMP_IN.c **** *
+  99:Generated_Source\PSoC4/CMP_IN.c **** * \return 
+ 100:Generated_Source\PSoC4/CMP_IN.c **** *  None 
+ 101:Generated_Source\PSoC4/CMP_IN.c **** *
+ 102:Generated_Source\PSoC4/CMP_IN.c **** * \sideeffect
+ 103:Generated_Source\PSoC4/CMP_IN.c **** *  If you use read-modify-write operations that are not atomic; the Interrupt 
+ 104:Generated_Source\PSoC4/CMP_IN.c **** *  Service Routines (ISR) can cause corruption of this function. An ISR that 
+ 105:Generated_Source\PSoC4/CMP_IN.c **** *  interrupts this function and performs writes to the Pins component data 
+ 106:Generated_Source\PSoC4/CMP_IN.c **** *  register can cause corrupted port data. To avoid this issue, you should 
+ 107:Generated_Source\PSoC4/CMP_IN.c **** *  either use the Per-Pin APIs (primary method) or disable interrupts around 
+ 108:Generated_Source\PSoC4/CMP_IN.c **** *  this function.
+ 109:Generated_Source\PSoC4/CMP_IN.c **** *
+ 110:Generated_Source\PSoC4/CMP_IN.c **** * \funcusage
+ 111:Generated_Source\PSoC4/CMP_IN.c **** *  \snippet CMP_IN_SUT.c usage_CMP_IN_Write
+ 112:Generated_Source\PSoC4/CMP_IN.c **** *******************************************************************************/
+ 113:Generated_Source\PSoC4/CMP_IN.c **** void CMP_IN_Write(uint8 value)
+ 114:Generated_Source\PSoC4/CMP_IN.c **** {
+  75              		.loc 1 114 0
+  76              		.cfi_startproc
+  77              		@ args = 0, pretend = 0, frame = 0
+  78              		@ frame_needed = 0, uses_anonymous_args = 0
+  79              		@ link register save eliminated.
+  80              	.LVL2:
+ 115:Generated_Source\PSoC4/CMP_IN.c ****     uint8 drVal = (uint8)(CMP_IN_DR & (uint8)(~CMP_IN_MASK));
+  81              		.loc 1 115 0
+  82 0000 044A     		ldr	r2, .L5
+  83 0002 1368     		ldr	r3, [r2]
+  84 0004 DBB2     		uxtb	r3, r3
+  85 0006 0721     		movs	r1, #7
+  86 0008 8B43     		bics	r3, r1
+  87              	.LVL3:
+ 116:Generated_Source\PSoC4/CMP_IN.c ****     drVal = (drVal | ((uint8)(value << CMP_IN_SHIFT) & CMP_IN_MASK));
+  88              		.loc 1 116 0
+  89 000a 0840     		ands	r0, r1
+  90              	.LVL4:
+  91 000c 1843     		orrs	r0, r3
+  92              	.LVL5:
+ 117:Generated_Source\PSoC4/CMP_IN.c ****     CMP_IN_DR = (uint32)drVal;
+  93              		.loc 1 117 0
+  94 000e 1060     		str	r0, [r2]
+ 118:Generated_Source\PSoC4/CMP_IN.c **** }
+  95              		.loc 1 118 0
+  96              		@ sp needed
+  97 0010 7047     		bx	lr
+  98              	.L6:
+  99 0012 C046     		.align	2
+ 100              	.L5:
+ 101 0014 00000440 		.word	1074003968
+ 102              		.cfi_endproc
+ 103              	.LFE1:
+ 104              		.size	CMP_IN_Write, .-CMP_IN_Write
+ 105              		.section	.text.CMP_IN_Read,"ax",%progbits
+ 106              		.align	2
+ 107              		.global	CMP_IN_Read
+ 108              		.code	16
+ 109              		.thumb_func
+ 110              		.type	CMP_IN_Read, %function
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 5
+
+
+ 111              	CMP_IN_Read:
+ 112              	.LFB2:
+ 119:Generated_Source\PSoC4/CMP_IN.c **** 
+ 120:Generated_Source\PSoC4/CMP_IN.c **** 
+ 121:Generated_Source\PSoC4/CMP_IN.c **** /*******************************************************************************
+ 122:Generated_Source\PSoC4/CMP_IN.c **** * Function Name: CMP_IN_Read
+ 123:Generated_Source\PSoC4/CMP_IN.c **** ****************************************************************************//**
+ 124:Generated_Source\PSoC4/CMP_IN.c **** *
+ 125:Generated_Source\PSoC4/CMP_IN.c **** * \brief Reads the associated physical port (pin status register) and masks 
+ 126:Generated_Source\PSoC4/CMP_IN.c **** *  the required bits according to the width and bit position of the component
+ 127:Generated_Source\PSoC4/CMP_IN.c **** *  instance. 
+ 128:Generated_Source\PSoC4/CMP_IN.c **** *
+ 129:Generated_Source\PSoC4/CMP_IN.c **** * The pin's status register returns the current logic level present on the 
+ 130:Generated_Source\PSoC4/CMP_IN.c **** * physical pin.
+ 131:Generated_Source\PSoC4/CMP_IN.c **** *
+ 132:Generated_Source\PSoC4/CMP_IN.c **** * \return 
+ 133:Generated_Source\PSoC4/CMP_IN.c **** *  The current value for the pins in the component as a right justified number.
+ 134:Generated_Source\PSoC4/CMP_IN.c **** *
+ 135:Generated_Source\PSoC4/CMP_IN.c **** * \funcusage
+ 136:Generated_Source\PSoC4/CMP_IN.c **** *  \snippet CMP_IN_SUT.c usage_CMP_IN_Read  
+ 137:Generated_Source\PSoC4/CMP_IN.c **** *******************************************************************************/
+ 138:Generated_Source\PSoC4/CMP_IN.c **** uint8 CMP_IN_Read(void)
+ 139:Generated_Source\PSoC4/CMP_IN.c **** {
+ 113              		.loc 1 139 0
+ 114              		.cfi_startproc
+ 115              		@ args = 0, pretend = 0, frame = 0
+ 116              		@ frame_needed = 0, uses_anonymous_args = 0
+ 117              		@ link register save eliminated.
+ 140:Generated_Source\PSoC4/CMP_IN.c ****     return (uint8)((CMP_IN_PS & CMP_IN_MASK) >> CMP_IN_SHIFT);
+ 118              		.loc 1 140 0
+ 119 0000 024B     		ldr	r3, .L8
+ 120 0002 1B68     		ldr	r3, [r3]
+ 121 0004 0720     		movs	r0, #7
+ 122 0006 1840     		ands	r0, r3
+ 141:Generated_Source\PSoC4/CMP_IN.c **** }
+ 123              		.loc 1 141 0
+ 124              		@ sp needed
+ 125 0008 7047     		bx	lr
+ 126              	.L9:
+ 127 000a C046     		.align	2
+ 128              	.L8:
+ 129 000c 04000440 		.word	1074003972
+ 130              		.cfi_endproc
+ 131              	.LFE2:
+ 132              		.size	CMP_IN_Read, .-CMP_IN_Read
+ 133              		.section	.text.CMP_IN_ReadDataReg,"ax",%progbits
+ 134              		.align	2
+ 135              		.global	CMP_IN_ReadDataReg
+ 136              		.code	16
+ 137              		.thumb_func
+ 138              		.type	CMP_IN_ReadDataReg, %function
+ 139              	CMP_IN_ReadDataReg:
+ 140              	.LFB3:
+ 142:Generated_Source\PSoC4/CMP_IN.c **** 
+ 143:Generated_Source\PSoC4/CMP_IN.c **** 
+ 144:Generated_Source\PSoC4/CMP_IN.c **** /*******************************************************************************
+ 145:Generated_Source\PSoC4/CMP_IN.c **** * Function Name: CMP_IN_ReadDataReg
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 6
+
+
+ 146:Generated_Source\PSoC4/CMP_IN.c **** ****************************************************************************//**
+ 147:Generated_Source\PSoC4/CMP_IN.c **** *
+ 148:Generated_Source\PSoC4/CMP_IN.c **** * \brief Reads the associated physical port's data output register and masks 
+ 149:Generated_Source\PSoC4/CMP_IN.c **** *  the correct bits according to the width and bit position of the component 
+ 150:Generated_Source\PSoC4/CMP_IN.c **** *  instance. 
+ 151:Generated_Source\PSoC4/CMP_IN.c **** *
+ 152:Generated_Source\PSoC4/CMP_IN.c **** * The data output register controls the signal applied to the physical pin in 
+ 153:Generated_Source\PSoC4/CMP_IN.c **** * conjunction with the drive mode parameter. This is not the same as the 
+ 154:Generated_Source\PSoC4/CMP_IN.c **** * preferred CMP_IN_Read() API because the 
+ 155:Generated_Source\PSoC4/CMP_IN.c **** * CMP_IN_ReadDataReg() reads the data register instead of the status 
+ 156:Generated_Source\PSoC4/CMP_IN.c **** * register. For output pins this is a useful function to determine the value 
+ 157:Generated_Source\PSoC4/CMP_IN.c **** * just written to the pin.
+ 158:Generated_Source\PSoC4/CMP_IN.c **** *
+ 159:Generated_Source\PSoC4/CMP_IN.c **** * \return 
+ 160:Generated_Source\PSoC4/CMP_IN.c **** *  The current value of the data register masked and shifted into a right 
+ 161:Generated_Source\PSoC4/CMP_IN.c **** *  justified number for the component instance.
+ 162:Generated_Source\PSoC4/CMP_IN.c **** *
+ 163:Generated_Source\PSoC4/CMP_IN.c **** * \funcusage
+ 164:Generated_Source\PSoC4/CMP_IN.c **** *  \snippet CMP_IN_SUT.c usage_CMP_IN_ReadDataReg 
+ 165:Generated_Source\PSoC4/CMP_IN.c **** *******************************************************************************/
+ 166:Generated_Source\PSoC4/CMP_IN.c **** uint8 CMP_IN_ReadDataReg(void)
+ 167:Generated_Source\PSoC4/CMP_IN.c **** {
+ 141              		.loc 1 167 0
+ 142              		.cfi_startproc
+ 143              		@ args = 0, pretend = 0, frame = 0
+ 144              		@ frame_needed = 0, uses_anonymous_args = 0
+ 145              		@ link register save eliminated.
+ 168:Generated_Source\PSoC4/CMP_IN.c ****     return (uint8)((CMP_IN_DR & CMP_IN_MASK) >> CMP_IN_SHIFT);
+ 146              		.loc 1 168 0
+ 147 0000 024B     		ldr	r3, .L11
+ 148 0002 1B68     		ldr	r3, [r3]
+ 149 0004 0720     		movs	r0, #7
+ 150 0006 1840     		ands	r0, r3
+ 169:Generated_Source\PSoC4/CMP_IN.c **** }
+ 151              		.loc 1 169 0
+ 152              		@ sp needed
+ 153 0008 7047     		bx	lr
+ 154              	.L12:
+ 155 000a C046     		.align	2
+ 156              	.L11:
+ 157 000c 00000440 		.word	1074003968
+ 158              		.cfi_endproc
+ 159              	.LFE3:
+ 160              		.size	CMP_IN_ReadDataReg, .-CMP_IN_ReadDataReg
+ 161              		.section	.text.CMP_IN_SetInterruptMode,"ax",%progbits
+ 162              		.align	2
+ 163              		.global	CMP_IN_SetInterruptMode
+ 164              		.code	16
+ 165              		.thumb_func
+ 166              		.type	CMP_IN_SetInterruptMode, %function
+ 167              	CMP_IN_SetInterruptMode:
+ 168              	.LFB4:
+ 170:Generated_Source\PSoC4/CMP_IN.c **** 
+ 171:Generated_Source\PSoC4/CMP_IN.c **** 
+ 172:Generated_Source\PSoC4/CMP_IN.c **** /*******************************************************************************
+ 173:Generated_Source\PSoC4/CMP_IN.c **** * Function Name: CMP_IN_SetInterruptMode
+ 174:Generated_Source\PSoC4/CMP_IN.c **** ****************************************************************************//**
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 7
+
+
+ 175:Generated_Source\PSoC4/CMP_IN.c **** *
+ 176:Generated_Source\PSoC4/CMP_IN.c **** * \brief Configures the interrupt mode for each of the Pins component's
+ 177:Generated_Source\PSoC4/CMP_IN.c **** *  pins. Alternatively you may set the interrupt mode for all the pins
+ 178:Generated_Source\PSoC4/CMP_IN.c **** *  specified in the Pins component.
+ 179:Generated_Source\PSoC4/CMP_IN.c **** *
+ 180:Generated_Source\PSoC4/CMP_IN.c **** *  <b>Note</b> The interrupt is port-wide and therefore any enabled pin
+ 181:Generated_Source\PSoC4/CMP_IN.c **** *  interrupt may trigger it.
+ 182:Generated_Source\PSoC4/CMP_IN.c **** *
+ 183:Generated_Source\PSoC4/CMP_IN.c **** * \param position
+ 184:Generated_Source\PSoC4/CMP_IN.c **** *  The pin position as listed in the Pins component. You may OR these to be 
+ 185:Generated_Source\PSoC4/CMP_IN.c **** *  able to configure the interrupt mode of multiple pins within a Pins 
+ 186:Generated_Source\PSoC4/CMP_IN.c **** *  component. Or you may use CMP_IN_INTR_ALL to configure the
+ 187:Generated_Source\PSoC4/CMP_IN.c **** *  interrupt mode of all the pins in the Pins component.       
+ 188:Generated_Source\PSoC4/CMP_IN.c **** *  - CMP_IN_0_INTR       (First pin in the list)
+ 189:Generated_Source\PSoC4/CMP_IN.c **** *  - CMP_IN_1_INTR       (Second pin in the list)
+ 190:Generated_Source\PSoC4/CMP_IN.c **** *  - ...
+ 191:Generated_Source\PSoC4/CMP_IN.c **** *  - CMP_IN_INTR_ALL     (All pins in Pins component)
+ 192:Generated_Source\PSoC4/CMP_IN.c **** *
+ 193:Generated_Source\PSoC4/CMP_IN.c **** * \param mode
+ 194:Generated_Source\PSoC4/CMP_IN.c **** *  Interrupt mode for the selected pins. Valid options are documented in
+ 195:Generated_Source\PSoC4/CMP_IN.c **** *  \ref intrMode.
+ 196:Generated_Source\PSoC4/CMP_IN.c **** *
+ 197:Generated_Source\PSoC4/CMP_IN.c **** * \return 
+ 198:Generated_Source\PSoC4/CMP_IN.c **** *  None
+ 199:Generated_Source\PSoC4/CMP_IN.c **** *  
+ 200:Generated_Source\PSoC4/CMP_IN.c **** * \sideeffect
+ 201:Generated_Source\PSoC4/CMP_IN.c **** *  It is recommended that the interrupt be disabled before calling this 
+ 202:Generated_Source\PSoC4/CMP_IN.c **** *  function to avoid unintended interrupt requests. Note that the interrupt
+ 203:Generated_Source\PSoC4/CMP_IN.c **** *  type is port wide, and therefore will trigger for any enabled pin on the 
+ 204:Generated_Source\PSoC4/CMP_IN.c **** *  port.
+ 205:Generated_Source\PSoC4/CMP_IN.c **** *
+ 206:Generated_Source\PSoC4/CMP_IN.c **** * \funcusage
+ 207:Generated_Source\PSoC4/CMP_IN.c **** *  \snippet CMP_IN_SUT.c usage_CMP_IN_SetInterruptMode
+ 208:Generated_Source\PSoC4/CMP_IN.c **** *******************************************************************************/
+ 209:Generated_Source\PSoC4/CMP_IN.c **** void CMP_IN_SetInterruptMode(uint16 position, uint16 mode)
+ 210:Generated_Source\PSoC4/CMP_IN.c **** {
+ 169              		.loc 1 210 0
+ 170              		.cfi_startproc
+ 171              		@ args = 0, pretend = 0, frame = 0
+ 172              		@ frame_needed = 0, uses_anonymous_args = 0
+ 173              		@ link register save eliminated.
+ 174              	.LVL6:
+ 211:Generated_Source\PSoC4/CMP_IN.c ****     uint32 intrCfg;
+ 212:Generated_Source\PSoC4/CMP_IN.c ****     
+ 213:Generated_Source\PSoC4/CMP_IN.c ****     intrCfg =  CMP_IN_INTCFG & (uint32)(~(uint32)position);
+ 175              		.loc 1 213 0
+ 176 0000 034A     		ldr	r2, .L14
+ 177 0002 1368     		ldr	r3, [r2]
+ 178 0004 8343     		bics	r3, r0
+ 179              	.LVL7:
+ 214:Generated_Source\PSoC4/CMP_IN.c ****     CMP_IN_INTCFG = intrCfg | ((uint32)position & (uint32)mode);
+ 180              		.loc 1 214 0
+ 181 0006 0840     		ands	r0, r1
+ 182              	.LVL8:
+ 183 0008 1843     		orrs	r0, r3
+ 184 000a 1060     		str	r0, [r2]
+ 215:Generated_Source\PSoC4/CMP_IN.c **** }
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 8
+
+
+ 185              		.loc 1 215 0
+ 186              		@ sp needed
+ 187 000c 7047     		bx	lr
+ 188              	.L15:
+ 189 000e C046     		.align	2
+ 190              	.L14:
+ 191 0010 0C000440 		.word	1074003980
+ 192              		.cfi_endproc
+ 193              	.LFE4:
+ 194              		.size	CMP_IN_SetInterruptMode, .-CMP_IN_SetInterruptMode
+ 195              		.section	.text.CMP_IN_ClearInterrupt,"ax",%progbits
+ 196              		.align	2
+ 197              		.global	CMP_IN_ClearInterrupt
+ 198              		.code	16
+ 199              		.thumb_func
+ 200              		.type	CMP_IN_ClearInterrupt, %function
+ 201              	CMP_IN_ClearInterrupt:
+ 202              	.LFB5:
+ 216:Generated_Source\PSoC4/CMP_IN.c **** 
+ 217:Generated_Source\PSoC4/CMP_IN.c **** 
+ 218:Generated_Source\PSoC4/CMP_IN.c **** /*******************************************************************************
+ 219:Generated_Source\PSoC4/CMP_IN.c **** * Function Name: CMP_IN_ClearInterrupt
+ 220:Generated_Source\PSoC4/CMP_IN.c **** ****************************************************************************//**
+ 221:Generated_Source\PSoC4/CMP_IN.c **** *
+ 222:Generated_Source\PSoC4/CMP_IN.c **** * \brief Clears any active interrupts attached with the component and returns 
+ 223:Generated_Source\PSoC4/CMP_IN.c **** *  the value of the interrupt status register allowing determination of which
+ 224:Generated_Source\PSoC4/CMP_IN.c **** *  pins generated an interrupt event.
+ 225:Generated_Source\PSoC4/CMP_IN.c **** *
+ 226:Generated_Source\PSoC4/CMP_IN.c **** * \return 
+ 227:Generated_Source\PSoC4/CMP_IN.c **** *  The right-shifted current value of the interrupt status register. Each pin 
+ 228:Generated_Source\PSoC4/CMP_IN.c **** *  has one bit set if it generated an interrupt event. For example, bit 0 is 
+ 229:Generated_Source\PSoC4/CMP_IN.c **** *  for pin 0 and bit 1 is for pin 1 of the Pins component.
+ 230:Generated_Source\PSoC4/CMP_IN.c **** *  
+ 231:Generated_Source\PSoC4/CMP_IN.c **** * \sideeffect
+ 232:Generated_Source\PSoC4/CMP_IN.c **** *  Clears all bits of the physical port's interrupt status register, not just
+ 233:Generated_Source\PSoC4/CMP_IN.c **** *  those associated with the Pins component.
+ 234:Generated_Source\PSoC4/CMP_IN.c **** *
+ 235:Generated_Source\PSoC4/CMP_IN.c **** * \funcusage
+ 236:Generated_Source\PSoC4/CMP_IN.c **** *  \snippet CMP_IN_SUT.c usage_CMP_IN_ClearInterrupt
+ 237:Generated_Source\PSoC4/CMP_IN.c **** *******************************************************************************/
+ 238:Generated_Source\PSoC4/CMP_IN.c **** uint8 CMP_IN_ClearInterrupt(void)
+ 239:Generated_Source\PSoC4/CMP_IN.c **** {
+ 203              		.loc 1 239 0
+ 204              		.cfi_startproc
+ 205              		@ args = 0, pretend = 0, frame = 0
+ 206              		@ frame_needed = 0, uses_anonymous_args = 0
+ 207              		@ link register save eliminated.
+ 240:Generated_Source\PSoC4/CMP_IN.c **** 	uint8 maskedStatus = (uint8)(CMP_IN_INTSTAT & CMP_IN_MASK);
+ 208              		.loc 1 240 0
+ 209 0000 024A     		ldr	r2, .L17
+ 210 0002 1068     		ldr	r0, [r2]
+ 211 0004 0723     		movs	r3, #7
+ 212 0006 1840     		ands	r0, r3
+ 213              	.LVL9:
+ 241:Generated_Source\PSoC4/CMP_IN.c **** 	CMP_IN_INTSTAT = maskedStatus;
+ 214              		.loc 1 241 0
+ 215 0008 1060     		str	r0, [r2]
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 9
+
+
+ 242:Generated_Source\PSoC4/CMP_IN.c ****     return maskedStatus >> CMP_IN_SHIFT;
+ 243:Generated_Source\PSoC4/CMP_IN.c **** }
+ 216              		.loc 1 243 0
+ 217              		@ sp needed
+ 218 000a 7047     		bx	lr
+ 219              	.L18:
+ 220              		.align	2
+ 221              	.L17:
+ 222 000c 10000440 		.word	1074003984
+ 223              		.cfi_endproc
+ 224              	.LFE5:
+ 225              		.size	CMP_IN_ClearInterrupt, .-CMP_IN_ClearInterrupt
+ 226              		.text
+ 227              	.Letext0:
+ 228              		.file 2 "Generated_Source\\PSoC4\\cytypes.h"
+ 229              		.section	.debug_info,"",%progbits
+ 230              	.Ldebug_info0:
+ 231 0000 97010000 		.4byte	0x197
+ 232 0004 0400     		.2byte	0x4
+ 233 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 234 000a 04       		.byte	0x4
+ 235 000b 01       		.uleb128 0x1
+ 236 000c 07010000 		.4byte	.LASF28
+ 237 0010 0C       		.byte	0xc
+ 238 0011 74000000 		.4byte	.LASF29
+ 239 0015 CC010000 		.4byte	.LASF30
+ 240 0019 00000000 		.4byte	.Ldebug_ranges0+0
+ 241 001d 00000000 		.4byte	0
+ 242 0021 00000000 		.4byte	.Ldebug_line0
+ 243 0025 02       		.uleb128 0x2
+ 244 0026 01       		.byte	0x1
+ 245 0027 06       		.byte	0x6
+ 246 0028 12020000 		.4byte	.LASF0
+ 247 002c 02       		.uleb128 0x2
+ 248 002d 01       		.byte	0x1
+ 249 002e 08       		.byte	0x8
+ 250 002f 3B000000 		.4byte	.LASF1
+ 251 0033 02       		.uleb128 0x2
+ 252 0034 02       		.byte	0x2
+ 253 0035 05       		.byte	0x5
+ 254 0036 C2010000 		.4byte	.LASF2
+ 255 003a 02       		.uleb128 0x2
+ 256 003b 02       		.byte	0x2
+ 257 003c 07       		.byte	0x7
+ 258 003d 61000000 		.4byte	.LASF3
+ 259 0041 02       		.uleb128 0x2
+ 260 0042 04       		.byte	0x4
+ 261 0043 05       		.byte	0x5
+ 262 0044 09020000 		.4byte	.LASF4
+ 263 0048 02       		.uleb128 0x2
+ 264 0049 04       		.byte	0x4
+ 265 004a 07       		.byte	0x7
+ 266 004b 4F000000 		.4byte	.LASF5
+ 267 004f 02       		.uleb128 0x2
+ 268 0050 08       		.byte	0x8
+ 269 0051 05       		.byte	0x5
+ 270 0052 95010000 		.4byte	.LASF6
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 10
+
+
+ 271 0056 02       		.uleb128 0x2
+ 272 0057 08       		.byte	0x8
+ 273 0058 07       		.byte	0x7
+ 274 0059 DF000000 		.4byte	.LASF7
+ 275 005d 03       		.uleb128 0x3
+ 276 005e 04       		.byte	0x4
+ 277 005f 05       		.byte	0x5
+ 278 0060 696E7400 		.ascii	"int\000"
+ 279 0064 02       		.uleb128 0x2
+ 280 0065 04       		.byte	0x4
+ 281 0066 07       		.byte	0x7
+ 282 0067 D2000000 		.4byte	.LASF8
+ 283 006b 04       		.uleb128 0x4
+ 284 006c 03020000 		.4byte	.LASF9
+ 285 0070 02       		.byte	0x2
+ 286 0071 FB01     		.2byte	0x1fb
+ 287 0073 2C000000 		.4byte	0x2c
+ 288 0077 04       		.uleb128 0x4
+ 289 0078 9B000000 		.4byte	.LASF10
+ 290 007c 02       		.byte	0x2
+ 291 007d FC01     		.2byte	0x1fc
+ 292 007f 3A000000 		.4byte	0x3a
+ 293 0083 04       		.uleb128 0x4
+ 294 0084 C3000000 		.4byte	.LASF11
+ 295 0088 02       		.byte	0x2
+ 296 0089 FD01     		.2byte	0x1fd
+ 297 008b 48000000 		.4byte	0x48
+ 298 008f 02       		.uleb128 0x2
+ 299 0090 04       		.byte	0x4
+ 300 0091 04       		.byte	0x4
+ 301 0092 35000000 		.4byte	.LASF12
+ 302 0096 02       		.uleb128 0x2
+ 303 0097 08       		.byte	0x8
+ 304 0098 04       		.byte	0x4
+ 305 0099 94000000 		.4byte	.LASF13
+ 306 009d 02       		.uleb128 0x2
+ 307 009e 01       		.byte	0x1
+ 308 009f 08       		.byte	0x8
+ 309 00a0 B0010000 		.4byte	.LASF14
+ 310 00a4 04       		.uleb128 0x4
+ 311 00a5 00000000 		.4byte	.LASF15
+ 312 00a9 02       		.byte	0x2
+ 313 00aa A702     		.2byte	0x2a7
+ 314 00ac B0000000 		.4byte	0xb0
+ 315 00b0 05       		.uleb128 0x5
+ 316 00b1 83000000 		.4byte	0x83
+ 317 00b5 06       		.uleb128 0x6
+ 318 00b6 1E020000 		.4byte	.LASF16
+ 319 00ba 01       		.byte	0x1
+ 320 00bb 48       		.byte	0x48
+ 321 00bc 00000000 		.4byte	.LFB0
+ 322 00c0 30000000 		.4byte	.LFE0-.LFB0
+ 323 00c4 01       		.uleb128 0x1
+ 324 00c5 9C       		.byte	0x9c
+ 325 00c6 DA000000 		.4byte	0xda
+ 326 00ca 07       		.uleb128 0x7
+ 327 00cb 02010000 		.4byte	.LASF18
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 11
+
+
+ 328 00cf 01       		.byte	0x1
+ 329 00d0 48       		.byte	0x48
+ 330 00d1 6B000000 		.4byte	0x6b
+ 331 00d5 00000000 		.4byte	.LLST0
+ 332 00d9 00       		.byte	0
+ 333 00da 06       		.uleb128 0x6
+ 334 00db B5010000 		.4byte	.LASF17
+ 335 00df 01       		.byte	0x1
+ 336 00e0 71       		.byte	0x71
+ 337 00e1 00000000 		.4byte	.LFB1
+ 338 00e5 18000000 		.4byte	.LFE1-.LFB1
+ 339 00e9 01       		.uleb128 0x1
+ 340 00ea 9C       		.byte	0x9c
+ 341 00eb 0E010000 		.4byte	0x10e
+ 342 00ef 07       		.uleb128 0x7
+ 343 00f0 1C000000 		.4byte	.LASF19
+ 344 00f4 01       		.byte	0x1
+ 345 00f5 71       		.byte	0x71
+ 346 00f6 6B000000 		.4byte	0x6b
+ 347 00fa 21000000 		.4byte	.LLST1
+ 348 00fe 08       		.uleb128 0x8
+ 349 00ff 49000000 		.4byte	.LASF24
+ 350 0103 01       		.byte	0x1
+ 351 0104 73       		.byte	0x73
+ 352 0105 6B000000 		.4byte	0x6b
+ 353 0109 42000000 		.4byte	.LLST2
+ 354 010d 00       		.byte	0
+ 355 010e 09       		.uleb128 0x9
+ 356 010f F6000000 		.4byte	.LASF20
+ 357 0113 01       		.byte	0x1
+ 358 0114 8A       		.byte	0x8a
+ 359 0115 6B000000 		.4byte	0x6b
+ 360 0119 00000000 		.4byte	.LFB2
+ 361 011d 10000000 		.4byte	.LFE2-.LFB2
+ 362 0121 01       		.uleb128 0x1
+ 363 0122 9C       		.byte	0x9c
+ 364 0123 09       		.uleb128 0x9
+ 365 0124 22000000 		.4byte	.LASF21
+ 366 0128 01       		.byte	0x1
+ 367 0129 A6       		.byte	0xa6
+ 368 012a 6B000000 		.4byte	0x6b
+ 369 012e 00000000 		.4byte	.LFB3
+ 370 0132 10000000 		.4byte	.LFE3-.LFB3
+ 371 0136 01       		.uleb128 0x1
+ 372 0137 9C       		.byte	0x9c
+ 373 0138 06       		.uleb128 0x6
+ 374 0139 A2000000 		.4byte	.LASF22
+ 375 013d 01       		.byte	0x1
+ 376 013e D1       		.byte	0xd1
+ 377 013f 00000000 		.4byte	.LFB4
+ 378 0143 14000000 		.4byte	.LFE4-.LFB4
+ 379 0147 01       		.uleb128 0x1
+ 380 0148 9C       		.byte	0x9c
+ 381 0149 77010000 		.4byte	0x177
+ 382 014d 07       		.uleb128 0x7
+ 383 014e BA000000 		.4byte	.LASF23
+ 384 0152 01       		.byte	0x1
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 12
+
+
+ 385 0153 D1       		.byte	0xd1
+ 386 0154 77000000 		.4byte	0x77
+ 387 0158 60000000 		.4byte	.LLST3
+ 388 015c 0A       		.uleb128 0xa
+ 389 015d 02010000 		.4byte	.LASF18
+ 390 0161 01       		.byte	0x1
+ 391 0162 D1       		.byte	0xd1
+ 392 0163 77000000 		.4byte	0x77
+ 393 0167 01       		.uleb128 0x1
+ 394 0168 51       		.byte	0x51
+ 395 0169 0B       		.uleb128 0xb
+ 396 016a CA000000 		.4byte	.LASF25
+ 397 016e 01       		.byte	0x1
+ 398 016f D3       		.byte	0xd3
+ 399 0170 83000000 		.4byte	0x83
+ 400 0174 01       		.uleb128 0x1
+ 401 0175 53       		.byte	0x53
+ 402 0176 00       		.byte	0
+ 403 0177 0C       		.uleb128 0xc
+ 404 0178 06000000 		.4byte	.LASF26
+ 405 017c 01       		.byte	0x1
+ 406 017d EE       		.byte	0xee
+ 407 017e 6B000000 		.4byte	0x6b
+ 408 0182 00000000 		.4byte	.LFB5
+ 409 0186 10000000 		.4byte	.LFE5-.LFB5
+ 410 018a 01       		.uleb128 0x1
+ 411 018b 9C       		.byte	0x9c
+ 412 018c 0B       		.uleb128 0xb
+ 413 018d A3010000 		.4byte	.LASF27
+ 414 0191 01       		.byte	0x1
+ 415 0192 F0       		.byte	0xf0
+ 416 0193 6B000000 		.4byte	0x6b
+ 417 0197 01       		.uleb128 0x1
+ 418 0198 50       		.byte	0x50
+ 419 0199 00       		.byte	0
+ 420 019a 00       		.byte	0
+ 421              		.section	.debug_abbrev,"",%progbits
+ 422              	.Ldebug_abbrev0:
+ 423 0000 01       		.uleb128 0x1
+ 424 0001 11       		.uleb128 0x11
+ 425 0002 01       		.byte	0x1
+ 426 0003 25       		.uleb128 0x25
+ 427 0004 0E       		.uleb128 0xe
+ 428 0005 13       		.uleb128 0x13
+ 429 0006 0B       		.uleb128 0xb
+ 430 0007 03       		.uleb128 0x3
+ 431 0008 0E       		.uleb128 0xe
+ 432 0009 1B       		.uleb128 0x1b
+ 433 000a 0E       		.uleb128 0xe
+ 434 000b 55       		.uleb128 0x55
+ 435 000c 17       		.uleb128 0x17
+ 436 000d 11       		.uleb128 0x11
+ 437 000e 01       		.uleb128 0x1
+ 438 000f 10       		.uleb128 0x10
+ 439 0010 17       		.uleb128 0x17
+ 440 0011 00       		.byte	0
+ 441 0012 00       		.byte	0
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 13
+
+
+ 442 0013 02       		.uleb128 0x2
+ 443 0014 24       		.uleb128 0x24
+ 444 0015 00       		.byte	0
+ 445 0016 0B       		.uleb128 0xb
+ 446 0017 0B       		.uleb128 0xb
+ 447 0018 3E       		.uleb128 0x3e
+ 448 0019 0B       		.uleb128 0xb
+ 449 001a 03       		.uleb128 0x3
+ 450 001b 0E       		.uleb128 0xe
+ 451 001c 00       		.byte	0
+ 452 001d 00       		.byte	0
+ 453 001e 03       		.uleb128 0x3
+ 454 001f 24       		.uleb128 0x24
+ 455 0020 00       		.byte	0
+ 456 0021 0B       		.uleb128 0xb
+ 457 0022 0B       		.uleb128 0xb
+ 458 0023 3E       		.uleb128 0x3e
+ 459 0024 0B       		.uleb128 0xb
+ 460 0025 03       		.uleb128 0x3
+ 461 0026 08       		.uleb128 0x8
+ 462 0027 00       		.byte	0
+ 463 0028 00       		.byte	0
+ 464 0029 04       		.uleb128 0x4
+ 465 002a 16       		.uleb128 0x16
+ 466 002b 00       		.byte	0
+ 467 002c 03       		.uleb128 0x3
+ 468 002d 0E       		.uleb128 0xe
+ 469 002e 3A       		.uleb128 0x3a
+ 470 002f 0B       		.uleb128 0xb
+ 471 0030 3B       		.uleb128 0x3b
+ 472 0031 05       		.uleb128 0x5
+ 473 0032 49       		.uleb128 0x49
+ 474 0033 13       		.uleb128 0x13
+ 475 0034 00       		.byte	0
+ 476 0035 00       		.byte	0
+ 477 0036 05       		.uleb128 0x5
+ 478 0037 35       		.uleb128 0x35
+ 479 0038 00       		.byte	0
+ 480 0039 49       		.uleb128 0x49
+ 481 003a 13       		.uleb128 0x13
+ 482 003b 00       		.byte	0
+ 483 003c 00       		.byte	0
+ 484 003d 06       		.uleb128 0x6
+ 485 003e 2E       		.uleb128 0x2e
+ 486 003f 01       		.byte	0x1
+ 487 0040 3F       		.uleb128 0x3f
+ 488 0041 19       		.uleb128 0x19
+ 489 0042 03       		.uleb128 0x3
+ 490 0043 0E       		.uleb128 0xe
+ 491 0044 3A       		.uleb128 0x3a
+ 492 0045 0B       		.uleb128 0xb
+ 493 0046 3B       		.uleb128 0x3b
+ 494 0047 0B       		.uleb128 0xb
+ 495 0048 27       		.uleb128 0x27
+ 496 0049 19       		.uleb128 0x19
+ 497 004a 11       		.uleb128 0x11
+ 498 004b 01       		.uleb128 0x1
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 14
+
+
+ 499 004c 12       		.uleb128 0x12
+ 500 004d 06       		.uleb128 0x6
+ 501 004e 40       		.uleb128 0x40
+ 502 004f 18       		.uleb128 0x18
+ 503 0050 9742     		.uleb128 0x2117
+ 504 0052 19       		.uleb128 0x19
+ 505 0053 01       		.uleb128 0x1
+ 506 0054 13       		.uleb128 0x13
+ 507 0055 00       		.byte	0
+ 508 0056 00       		.byte	0
+ 509 0057 07       		.uleb128 0x7
+ 510 0058 05       		.uleb128 0x5
+ 511 0059 00       		.byte	0
+ 512 005a 03       		.uleb128 0x3
+ 513 005b 0E       		.uleb128 0xe
+ 514 005c 3A       		.uleb128 0x3a
+ 515 005d 0B       		.uleb128 0xb
+ 516 005e 3B       		.uleb128 0x3b
+ 517 005f 0B       		.uleb128 0xb
+ 518 0060 49       		.uleb128 0x49
+ 519 0061 13       		.uleb128 0x13
+ 520 0062 02       		.uleb128 0x2
+ 521 0063 17       		.uleb128 0x17
+ 522 0064 00       		.byte	0
+ 523 0065 00       		.byte	0
+ 524 0066 08       		.uleb128 0x8
+ 525 0067 34       		.uleb128 0x34
+ 526 0068 00       		.byte	0
+ 527 0069 03       		.uleb128 0x3
+ 528 006a 0E       		.uleb128 0xe
+ 529 006b 3A       		.uleb128 0x3a
+ 530 006c 0B       		.uleb128 0xb
+ 531 006d 3B       		.uleb128 0x3b
+ 532 006e 0B       		.uleb128 0xb
+ 533 006f 49       		.uleb128 0x49
+ 534 0070 13       		.uleb128 0x13
+ 535 0071 02       		.uleb128 0x2
+ 536 0072 17       		.uleb128 0x17
+ 537 0073 00       		.byte	0
+ 538 0074 00       		.byte	0
+ 539 0075 09       		.uleb128 0x9
+ 540 0076 2E       		.uleb128 0x2e
+ 541 0077 00       		.byte	0
+ 542 0078 3F       		.uleb128 0x3f
+ 543 0079 19       		.uleb128 0x19
+ 544 007a 03       		.uleb128 0x3
+ 545 007b 0E       		.uleb128 0xe
+ 546 007c 3A       		.uleb128 0x3a
+ 547 007d 0B       		.uleb128 0xb
+ 548 007e 3B       		.uleb128 0x3b
+ 549 007f 0B       		.uleb128 0xb
+ 550 0080 27       		.uleb128 0x27
+ 551 0081 19       		.uleb128 0x19
+ 552 0082 49       		.uleb128 0x49
+ 553 0083 13       		.uleb128 0x13
+ 554 0084 11       		.uleb128 0x11
+ 555 0085 01       		.uleb128 0x1
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 15
+
+
+ 556 0086 12       		.uleb128 0x12
+ 557 0087 06       		.uleb128 0x6
+ 558 0088 40       		.uleb128 0x40
+ 559 0089 18       		.uleb128 0x18
+ 560 008a 9742     		.uleb128 0x2117
+ 561 008c 19       		.uleb128 0x19
+ 562 008d 00       		.byte	0
+ 563 008e 00       		.byte	0
+ 564 008f 0A       		.uleb128 0xa
+ 565 0090 05       		.uleb128 0x5
+ 566 0091 00       		.byte	0
+ 567 0092 03       		.uleb128 0x3
+ 568 0093 0E       		.uleb128 0xe
+ 569 0094 3A       		.uleb128 0x3a
+ 570 0095 0B       		.uleb128 0xb
+ 571 0096 3B       		.uleb128 0x3b
+ 572 0097 0B       		.uleb128 0xb
+ 573 0098 49       		.uleb128 0x49
+ 574 0099 13       		.uleb128 0x13
+ 575 009a 02       		.uleb128 0x2
+ 576 009b 18       		.uleb128 0x18
+ 577 009c 00       		.byte	0
+ 578 009d 00       		.byte	0
+ 579 009e 0B       		.uleb128 0xb
+ 580 009f 34       		.uleb128 0x34
+ 581 00a0 00       		.byte	0
+ 582 00a1 03       		.uleb128 0x3
+ 583 00a2 0E       		.uleb128 0xe
+ 584 00a3 3A       		.uleb128 0x3a
+ 585 00a4 0B       		.uleb128 0xb
+ 586 00a5 3B       		.uleb128 0x3b
+ 587 00a6 0B       		.uleb128 0xb
+ 588 00a7 49       		.uleb128 0x49
+ 589 00a8 13       		.uleb128 0x13
+ 590 00a9 02       		.uleb128 0x2
+ 591 00aa 18       		.uleb128 0x18
+ 592 00ab 00       		.byte	0
+ 593 00ac 00       		.byte	0
+ 594 00ad 0C       		.uleb128 0xc
+ 595 00ae 2E       		.uleb128 0x2e
+ 596 00af 01       		.byte	0x1
+ 597 00b0 3F       		.uleb128 0x3f
+ 598 00b1 19       		.uleb128 0x19
+ 599 00b2 03       		.uleb128 0x3
+ 600 00b3 0E       		.uleb128 0xe
+ 601 00b4 3A       		.uleb128 0x3a
+ 602 00b5 0B       		.uleb128 0xb
+ 603 00b6 3B       		.uleb128 0x3b
+ 604 00b7 0B       		.uleb128 0xb
+ 605 00b8 27       		.uleb128 0x27
+ 606 00b9 19       		.uleb128 0x19
+ 607 00ba 49       		.uleb128 0x49
+ 608 00bb 13       		.uleb128 0x13
+ 609 00bc 11       		.uleb128 0x11
+ 610 00bd 01       		.uleb128 0x1
+ 611 00be 12       		.uleb128 0x12
+ 612 00bf 06       		.uleb128 0x6
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 16
+
+
+ 613 00c0 40       		.uleb128 0x40
+ 614 00c1 18       		.uleb128 0x18
+ 615 00c2 9742     		.uleb128 0x2117
+ 616 00c4 19       		.uleb128 0x19
+ 617 00c5 00       		.byte	0
+ 618 00c6 00       		.byte	0
+ 619 00c7 00       		.byte	0
+ 620              		.section	.debug_loc,"",%progbits
+ 621              	.Ldebug_loc0:
+ 622              	.LLST0:
+ 623 0000 00000000 		.4byte	.LVL0
+ 624 0004 20000000 		.4byte	.LVL1
+ 625 0008 0100     		.2byte	0x1
+ 626 000a 50       		.byte	0x50
+ 627 000b 20000000 		.4byte	.LVL1
+ 628 000f 30000000 		.4byte	.LFE0
+ 629 0013 0400     		.2byte	0x4
+ 630 0015 F3       		.byte	0xf3
+ 631 0016 01       		.uleb128 0x1
+ 632 0017 50       		.byte	0x50
+ 633 0018 9F       		.byte	0x9f
+ 634 0019 00000000 		.4byte	0
+ 635 001d 00000000 		.4byte	0
+ 636              	.LLST1:
+ 637 0021 00000000 		.4byte	.LVL2
+ 638 0025 0C000000 		.4byte	.LVL4
+ 639 0029 0100     		.2byte	0x1
+ 640 002b 50       		.byte	0x50
+ 641 002c 0C000000 		.4byte	.LVL4
+ 642 0030 18000000 		.4byte	.LFE1
+ 643 0034 0400     		.2byte	0x4
+ 644 0036 F3       		.byte	0xf3
+ 645 0037 01       		.uleb128 0x1
+ 646 0038 50       		.byte	0x50
+ 647 0039 9F       		.byte	0x9f
+ 648 003a 00000000 		.4byte	0
+ 649 003e 00000000 		.4byte	0
+ 650              	.LLST2:
+ 651 0042 0A000000 		.4byte	.LVL3
+ 652 0046 0E000000 		.4byte	.LVL5
+ 653 004a 0100     		.2byte	0x1
+ 654 004c 53       		.byte	0x53
+ 655 004d 0E000000 		.4byte	.LVL5
+ 656 0051 18000000 		.4byte	.LFE1
+ 657 0055 0100     		.2byte	0x1
+ 658 0057 50       		.byte	0x50
+ 659 0058 00000000 		.4byte	0
+ 660 005c 00000000 		.4byte	0
+ 661              	.LLST3:
+ 662 0060 00000000 		.4byte	.LVL6
+ 663 0064 08000000 		.4byte	.LVL8
+ 664 0068 0100     		.2byte	0x1
+ 665 006a 50       		.byte	0x50
+ 666 006b 08000000 		.4byte	.LVL8
+ 667 006f 14000000 		.4byte	.LFE4
+ 668 0073 0400     		.2byte	0x4
+ 669 0075 F3       		.byte	0xf3
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 17
+
+
+ 670 0076 01       		.uleb128 0x1
+ 671 0077 50       		.byte	0x50
+ 672 0078 9F       		.byte	0x9f
+ 673 0079 00000000 		.4byte	0
+ 674 007d 00000000 		.4byte	0
+ 675              		.section	.debug_aranges,"",%progbits
+ 676 0000 44000000 		.4byte	0x44
+ 677 0004 0200     		.2byte	0x2
+ 678 0006 00000000 		.4byte	.Ldebug_info0
+ 679 000a 04       		.byte	0x4
+ 680 000b 00       		.byte	0
+ 681 000c 0000     		.2byte	0
+ 682 000e 0000     		.2byte	0
+ 683 0010 00000000 		.4byte	.LFB0
+ 684 0014 30000000 		.4byte	.LFE0-.LFB0
+ 685 0018 00000000 		.4byte	.LFB1
+ 686 001c 18000000 		.4byte	.LFE1-.LFB1
+ 687 0020 00000000 		.4byte	.LFB2
+ 688 0024 10000000 		.4byte	.LFE2-.LFB2
+ 689 0028 00000000 		.4byte	.LFB3
+ 690 002c 10000000 		.4byte	.LFE3-.LFB3
+ 691 0030 00000000 		.4byte	.LFB4
+ 692 0034 14000000 		.4byte	.LFE4-.LFB4
+ 693 0038 00000000 		.4byte	.LFB5
+ 694 003c 10000000 		.4byte	.LFE5-.LFB5
+ 695 0040 00000000 		.4byte	0
+ 696 0044 00000000 		.4byte	0
+ 697              		.section	.debug_ranges,"",%progbits
+ 698              	.Ldebug_ranges0:
+ 699 0000 00000000 		.4byte	.LFB0
+ 700 0004 30000000 		.4byte	.LFE0
+ 701 0008 00000000 		.4byte	.LFB1
+ 702 000c 18000000 		.4byte	.LFE1
+ 703 0010 00000000 		.4byte	.LFB2
+ 704 0014 10000000 		.4byte	.LFE2
+ 705 0018 00000000 		.4byte	.LFB3
+ 706 001c 10000000 		.4byte	.LFE3
+ 707 0020 00000000 		.4byte	.LFB4
+ 708 0024 14000000 		.4byte	.LFE4
+ 709 0028 00000000 		.4byte	.LFB5
+ 710 002c 10000000 		.4byte	.LFE5
+ 711 0030 00000000 		.4byte	0
+ 712 0034 00000000 		.4byte	0
+ 713              		.section	.debug_line,"",%progbits
+ 714              	.Ldebug_line0:
+ 715 0000 BB000000 		.section	.debug_str,"MS",%progbits,1
+ 715      02004300 
+ 715      00000201 
+ 715      FB0E0D00 
+ 715      01010101 
+ 716              	.LASF15:
+ 717 0000 72656733 		.ascii	"reg32\000"
+ 717      3200
+ 718              	.LASF26:
+ 719 0006 434D505F 		.ascii	"CMP_IN_ClearInterrupt\000"
+ 719      494E5F43 
+ 719      6C656172 
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 18
+
+
+ 719      496E7465 
+ 719      72727570 
+ 720              	.LASF19:
+ 721 001c 76616C75 		.ascii	"value\000"
+ 721      6500
+ 722              	.LASF21:
+ 723 0022 434D505F 		.ascii	"CMP_IN_ReadDataReg\000"
+ 723      494E5F52 
+ 723      65616444 
+ 723      61746152 
+ 723      656700
+ 724              	.LASF12:
+ 725 0035 666C6F61 		.ascii	"float\000"
+ 725      7400
+ 726              	.LASF1:
+ 727 003b 756E7369 		.ascii	"unsigned char\000"
+ 727      676E6564 
+ 727      20636861 
+ 727      7200
+ 728              	.LASF24:
+ 729 0049 64725661 		.ascii	"drVal\000"
+ 729      6C00
+ 730              	.LASF5:
+ 731 004f 6C6F6E67 		.ascii	"long unsigned int\000"
+ 731      20756E73 
+ 731      69676E65 
+ 731      6420696E 
+ 731      7400
+ 732              	.LASF3:
+ 733 0061 73686F72 		.ascii	"short unsigned int\000"
+ 733      7420756E 
+ 733      7369676E 
+ 733      65642069 
+ 733      6E7400
+ 734              	.LASF29:
+ 735 0074 47656E65 		.ascii	"Generated_Source\\PSoC4\\CMP_IN.c\000"
+ 735      72617465 
+ 735      645F536F 
+ 735      75726365 
+ 735      5C50536F 
+ 736              	.LASF13:
+ 737 0094 646F7562 		.ascii	"double\000"
+ 737      6C6500
+ 738              	.LASF10:
+ 739 009b 75696E74 		.ascii	"uint16\000"
+ 739      313600
+ 740              	.LASF22:
+ 741 00a2 434D505F 		.ascii	"CMP_IN_SetInterruptMode\000"
+ 741      494E5F53 
+ 741      6574496E 
+ 741      74657272 
+ 741      7570744D 
+ 742              	.LASF23:
+ 743 00ba 706F7369 		.ascii	"position\000"
+ 743      74696F6E 
+ 743      00
+ 744              	.LASF11:
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 19
+
+
+ 745 00c3 75696E74 		.ascii	"uint32\000"
+ 745      333200
+ 746              	.LASF25:
+ 747 00ca 696E7472 		.ascii	"intrCfg\000"
+ 747      43666700 
+ 748              	.LASF8:
+ 749 00d2 756E7369 		.ascii	"unsigned int\000"
+ 749      676E6564 
+ 749      20696E74 
+ 749      00
+ 750              	.LASF7:
+ 751 00df 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 751      206C6F6E 
+ 751      6720756E 
+ 751      7369676E 
+ 751      65642069 
+ 752              	.LASF20:
+ 753 00f6 434D505F 		.ascii	"CMP_IN_Read\000"
+ 753      494E5F52 
+ 753      65616400 
+ 754              	.LASF18:
+ 755 0102 6D6F6465 		.ascii	"mode\000"
+ 755      00
+ 756              	.LASF28:
+ 757 0107 474E5520 		.ascii	"GNU C11 5.4.1 20160609 (release) [ARM/embedded-5-br"
+ 757      43313120 
+ 757      352E342E 
+ 757      31203230 
+ 757      31363036 
+ 758 013a 616E6368 		.ascii	"anch revision 237715] -mcpu=cortex-m0 -mthumb -g -O"
+ 758      20726576 
+ 758      6973696F 
+ 758      6E203233 
+ 758      37373135 
+ 759 016d 67202D66 		.ascii	"g -ffunction-sections -ffat-lto-objects\000"
+ 759      66756E63 
+ 759      74696F6E 
+ 759      2D736563 
+ 759      74696F6E 
+ 760              	.LASF6:
+ 761 0195 6C6F6E67 		.ascii	"long long int\000"
+ 761      206C6F6E 
+ 761      6720696E 
+ 761      7400
+ 762              	.LASF27:
+ 763 01a3 6D61736B 		.ascii	"maskedStatus\000"
+ 763      65645374 
+ 763      61747573 
+ 763      00
+ 764              	.LASF14:
+ 765 01b0 63686172 		.ascii	"char\000"
+ 765      00
+ 766              	.LASF17:
+ 767 01b5 434D505F 		.ascii	"CMP_IN_Write\000"
+ 767      494E5F57 
+ 767      72697465 
+ 767      00
+ARM GAS  C:\Users\User\AppData\Local\Temp\ccDVTx7C.s 			page 20
+
+
+ 768              	.LASF2:
+ 769 01c2 73686F72 		.ascii	"short int\000"
+ 769      7420696E 
+ 769      7400
+ 770              	.LASF30:
+ 771 01cc 433A5C55 		.ascii	"C:\\Users\\User\\OneDrive\\Documents\\pok\\isput\\i"
+ 771      73657273 
+ 771      5C557365 
+ 771      725C4F6E 
+ 771      65447269 
+ 772 01f8 73707574 		.ascii	"sput.cydsn\000"
+ 772      2E637964 
+ 772      736E00
+ 773              	.LASF9:
+ 774 0203 75696E74 		.ascii	"uint8\000"
+ 774      3800
+ 775              	.LASF4:
+ 776 0209 6C6F6E67 		.ascii	"long int\000"
+ 776      20696E74 
+ 776      00
+ 777              	.LASF0:
+ 778 0212 7369676E 		.ascii	"signed char\000"
+ 778      65642063 
+ 778      68617200 
+ 779              	.LASF16:
+ 780 021e 434D505F 		.ascii	"CMP_IN_SetDriveMode\000"
+ 780      494E5F53 
+ 780      65744472 
+ 780      6976654D 
+ 780      6F646500 
+ 781              		.ident	"GCC: (GNU Tools for ARM Embedded Processors) 5.4.1 20160609 (release) [ARM/embedded-5-bran

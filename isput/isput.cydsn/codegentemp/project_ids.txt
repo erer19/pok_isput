@@ -1,0 +1,6 @@
+C:\Users\User\OneDrive\Documents\pok\pok_isput\isput\isput.cydsn\isput.cyprj|93dd9e23-2baf-4e3f-85d9-40b1f426f09e
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\default\CyAnnotationLibrary\CyAnnotationLibrary.cylib\CyAnnotationLibrary.cyprj|09eb2b7b-978d-444e-aa96-3c77505cce81
+C:\Users\User\OneDrive\Documents\PSoC Creator\4.4\Downloads ( 4.4).cylib\Downloads ( 4.4).cyprj|9056294e-4fa6-4949-8118-f23baf0e7cd8
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cycomponentlibraryupdates\CyComponentLibraryUpdates.cylib\CyComponentLibraryUpdates.cyprj|9bc3f7f8-a39f-461c-bc5e-1372c47e8d82
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cycomponentlibrary\CyComponentLibrary.cylib\CyComponentLibrary.cyprj|ff5ca8b2-6251-4acd-8d7d-5d27303b9a47
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cyprimitives\CyPrimitives.cylib\CyPrimitives.cyprj|d5d917a5-5fc6-4225-b9b0-c606932dad31

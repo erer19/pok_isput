@@ -1,0 +1,64 @@
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/CortexM0/ARM_GCC_541/Debug/main.o : C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/A_OUT.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/A_OUT_aliases.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/B_OUT.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/B_OUT_aliases.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CASC_OUT.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CASC_OUT_aliases.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CMP_IN.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CMP_IN_aliases.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CyDMA.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CyFlash.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CyLFClk.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CyLib.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/LED_ERR.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/LED_ERR_aliases.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/LED_OK.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/LED_OK_aliases.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cmsis_armcc.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cmsis_compiler.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cmsis_gcc.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/core_cm0.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/core_cm0_psoc4.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cyPm.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cy_em_eeprom.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cydevice_trm.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cydisabledsheets.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cyfitter.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cyfitter_cfg.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cypins.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cytypes.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/project.h C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/main.c 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/A_OUT.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/A_OUT_aliases.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/B_OUT.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/B_OUT_aliases.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CASC_OUT.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CASC_OUT_aliases.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CMP_IN.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CMP_IN_aliases.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CyDMA.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CyFlash.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CyLFClk.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/CyLib.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/LED_ERR.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/LED_ERR_aliases.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/LED_OK.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/LED_OK_aliases.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cmsis_armcc.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cmsis_compiler.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cmsis_gcc.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/core_cm0.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/core_cm0_psoc4.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cyPm.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cy_em_eeprom.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cydevice_trm.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cydisabledsheets.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cyfitter.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cyfitter_cfg.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cypins.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/cytypes.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/Generated_Source/PSoC4/project.h : 
+
+C:/Users/User/OneDrive/Documents/pok/pok_isput/isput/isput.cydsn/main.c : 
+

@@ -1,0 +1,27 @@
+Loading plugins phase: Elapsed time ==> 0s.111ms
+<CYPRESSTAG name="CyDsfit arguments...">
+cydsfit arguments: -.fdsnotice -.fdswarpdepfile=warp_dependencies.txt -.fdselabdepfile=elab_dependencies.txt -.fdsbldfile=generated_files.txt -.fdsreffile=referenced_files.txt -p C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\sensor_1.cyprj -d CY8C4248LQI-BL583 -s C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\Generated_Source\PSoC4 -- -yv2 -q10 -ygs -o2 -v3 -.fftcfgtype=LE
+</CYPRESSTAG>
+<CYPRESSTAG name="Design elaboration results...">
+ADD: sdb.M0012: error: Terminals "GND_1.T1,ADC_SAR_Seq_1.vinMinus0" connected to signal "Net_31" have mismatching types.
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (Signal: Net_31)
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (Shape_1.19)
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (vinMinus0)
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (Shape_2.10)
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (T1)
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (Shape_9)
+
+ADD: sdb.M0012: error: Terminals "Pin_1.fb_0,ADC_SAR_Seq_1.vinPlus0" connected to signal "Net_35" have mismatching types.
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (Signal: Net_35)
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (Shape_1.18)
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (vinPlus0)
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (fb_0)
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (Shape_7.2)
+
+ADD: sdb.M0018: error: Multiple drivers on signal "Net_35", bit(s) "0".
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (Signal: Net_35)
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (Shape_1.18)
+ * C:\Users\Olesia\Desktop\principles-of-computer-organization26-27-lab7-psoc2-group-19\lab2_psoc\sensor_1.cydsn\TopDesign\TopDesign.cysch (Shape_7.2)
+
+</CYPRESSTAG>
+Elaboration phase: Elapsed time ==> 0s.891ms
